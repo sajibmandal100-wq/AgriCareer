@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agri Career Bangladesh | BRAC Extension Officer লিখিত পরীক্ষার পূর্ণাঙ্গ গাইড</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Hind Siliguri & Noto Sans Bengali for crisp Bengali typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            accent: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth scrolling and mobile ergonomics */
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      line-height: 1.75;
+    }
+
+    /* Hide scrollbar for horizontal chapter pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Watermark overlay hidden on screen, active ONLY on PDF/Print */
+    #print-watermark-container {
+      display: none;
+    }
+
+    .print-only-header,
+    .print-only-footer {
+      display: none;
+    }
+
+    /* Custom table responsiveness */
+    .study-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .study-table th,
+    .study-table td {
+      border: 1px solid #cbd5e1;
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .study-table th {
+      background-color: #ecfdf5;
+      color: #065f46;
+      font-weight: 700;
+    }
+    .study-table tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+
+    /* ============================================================
+       DEDICATED A4 PDF & PRINT STYLES WITH REPEATING WATERMARK
+       ============================================================ */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 16mm 14mm 18mm 14mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt !important;
+        line-height: 1.6 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      /* Hide interactive UI controls in PDF */
+      .no-print {
+        display: none !important;
+      }
+
+      /* Force all collapsed chapter bodies to expand for complete PDF */
+      .chapter-content {
+        display: block !important;
+        max-height: none !important;
+        opacity: 1 !important;
+      }
+
+      /* Clean card flattening for print */
+      .chapter-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 14pt !important;
+        break-inside: auto;
+        background: transparent !important;
+      }
+
+      .subtopic-box {
+        break-inside: avoid;
+        background: transparent !important;
+      }
+
+      table, tr, td, th {
+        break-inside: avoid;
+      }
+
+      /* Show print header & footer */
+      .print-only-header {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid #059669;
+        padding-bottom: 8pt;
+        margin-bottom: 14pt;
+      }
+
+      .print-only-footer {
+        display: block !important;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 8.5pt;
+        color: #64748b;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 4pt;
+        background: #ffffff;
+      }
+
+      /* Repeating Diagonal Watermark across EVERY PDF page */
+      #print-watermark-container {
+        display: flex !important;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 9999;
+        pointer-events: none;
+        flex-direction: column;
+        justify-content: space-around;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .watermark-row {
+        display: flex;
+        justify-content: space-around;
+        width: 140%;
+        transform: rotate(-32deg);
+      }
+
+      .watermark-text {
+        font-size: 24pt;
+        font-weight: 700;
+        color: rgba(5, 150, 105, 0.11);
+        letter-spacing: 1.5px;
+        white-space: nowrap;
+        user-select: none;
+        text-transform: uppercase;
+      }
+
+      /* Reveal MCQ answers automatically in PDF export */
+      .mcq-answer-box {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="pb-24 sm:pb-12">
+
+  <!-- =========================================================
+       PDF WATERMARK OVERLAY (VISIBLE ON EVERY PRINTED PDF PAGE)
+       ========================================================= -->
+  <div id="print-watermark-container" aria-hidden="true">
+    <div class="watermark-row">
+      <span class="watermark-text">Agri Career Bangladesh</span>
+      <span class="watermark-text">Agri Career Bangladesh</span>
+    </div>
+    <div class="watermark-row">
+      <span class="watermark-text">Agri Career Bangladesh</span>
+      <span class="watermark-text">Agri Career Bangladesh</span>
+    </div>
+    <div class="watermark-row">
+      <span class="watermark-text">Agri Career Bangladesh</span>
+      <span class="watermark-text">Agri Career Bangladesh</span>
+    </div>
+    <div class="watermark-row">
+      <span class="watermark-text">Agri Career Bangladesh</span>
+      <span class="watermark-text">Agri Career Bangladesh</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PDF ONLY HEADER & FOOTER
+       ========================================================= -->
+  <div class="print-only-header">
+    <div class="flex items-center gap-3">
+      <img
+        src="https://ibb.co.com/Z6WKmkJb"
+        alt="Agri Career Bangladesh Logo"
+        class="w-12 h-12 rounded-lg object-contain border border-emerald-600 p-0.5"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <div style="display:none;" class="w-12 h-12 rounded-lg bg-emerald-700 text-white items-center justify-center font-bold text-lg">
+        ACB
+      </div>
+      <div>
+        <h1 class="text-xl font-bold text-emerald-800 leading-tight">Agri Career Bangladesh</h1>
+        <p class="text-xs text-slate-600 font-medium">BRAC Extension Officer (Microfinance Programme - Agricultural Insurance) লিখিত পরীক্ষার পূর্ণাঙ্গ প্রস্তুতি গাইড</p>
+      </div>
+    </div>
+    <div class="text-right text-xs text-slate-500">
+      <p class="font-semibold text-emerald-700">এক্সক্লুসিভ স্টাডি নোট</p>
+      <p>সর্বস্বত্ব সংরক্ষিত © Agri Career Bangladesh</p>
+    </div>
+  </div>
+
+  <div class="print-only-footer">
+    প্রস্তুতকারক: <strong>Agri Career Bangladesh</strong> | BRAC Extension Officer (Microfinance Programme) লিখিত পরীক্ষার পূর্ণাঙ্গ সাজেশন ও নোট
+  </div>
+
+  <!-- =========================================================
+       STICKY MOBILE-FIRST HEADER
+       ========================================================= -->
+  <header class="no-print sticky top-0 z-40 bg-gradient-to-r from-brand-900 via-brand-800 to-brand-700 text-white shadow-lg">
+    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Brand Logo & Name -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="relative flex-shrink-0">
+            <img
+              src="https://ibb.co.com/Z6WKmkJb"
+              alt="Agri Career Bangladesh Logo"
+              class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white object-contain p-1 shadow-md border-2 border-amber-400"
+              onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden'); document.getElementById('logo-fallback').classList.add('flex');"
+            />
+            <div id="logo-fallback" class="hidden w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white text-brand-800 items-center justify-center shadow-md border-2 border-amber-400 flex-col">
+              <i class="fa-solid fa-seedling text-brand-600 text-lg leading-none"></i>
+              <span class="text-[9px] font-extrabold tracking-tighter mt-0.5">ACB</span>
+            </div>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-base sm:text-xl font-bold tracking-tight text-white truncate">Agri Career Bangladesh</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400 text-brand-900">Official Guide</span>
+            </div>
+            <p class="text-xs sm:text-sm text-emerald-100 truncate">BRAC Extension Officer লিখিত প্রস্তুতি</p>
+          </div>
+        </div>
+
+        <!-- Primary PDF Download Action -->
+        <button
+          onclick="downloadPDFWithWatermark()"
+          class="flex-shrink-0 inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 active:scale-95 text-brand-950 font-bold text-xs sm:text-sm px-3 sm:px-4 py-2.5 rounded-xl shadow-md transition cursor-pointer"
+          title="Agri Career Bangladesh ওয়াটারমার্কসহ PDF ডাউনলোড করুন"
+        >
+          <i class="fa-solid fa-file-pdf text-red-700 text-sm sm:text-base"></i>
+          <span>PDF ডাউনলোড</span>
+        </button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-2.5 pt-2 border-t border-brand-600/60 flex items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2 flex-1">
+          <span class="text-emerald-100 whitespace-nowrap font-medium"><i class="fa-solid fa-chart-line mr-1 text-amber-300"></i>পড়ার অগ্রগতি:</span>
+          <div class="w-full bg-brand-950/60 rounded-full h-2 overflow-hidden">
+            <div id="progress-bar" class="bg-amber-400 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="progress-text" class="font-bold text-amber-300 whitespace-nowrap">০%</span>
+        </div>
+        <button onclick="toggleAllChapters()" id="toggle-all-btn" class="text-emerald-100 hover:text-white underline whitespace-nowrap font-medium">
+          সব বন্ধ করুন
+        </button>
+      </div>
+    </div>
+
+    <!-- Horizontal Chapter Quick Navigation -->
+    <nav class="bg-brand-950/40 border-t border-brand-600/40">
+      <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs sm:text-sm">
+        <a href="#toc-section" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium whitespace-nowrap transition">সূচিপত্র</a>
+        <a href="#chapter-1" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium whitespace-nowrap transition">অধ্যায় ১: কৃষি, পশু ও মৎস্য</a>
+        <a href="#chapter-2" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium whitespace-nowrap transition">অধ্যায় ২: কৃষি বিমা ও ক্ষুদ্রঋণ</a>
+        <a href="#chapter-3" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium whitespace-nowrap transition">অধ্যায় ৩: ব্র্যাক ও সেফগার্ডিং</a>
+        <a href="#chapter-4" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium whitespace-nowrap transition">অধ্যায় ৪: গণিত ও ডেটা</a>
+        <a href="#chapter-5" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium whitespace-nowrap transition">অধ্যায় ৫: ভাষা ও কেস স্টাডি</a>
+        <a href="#chapter-6" class="px-3 py-1.5 rounded-lg bg-amber-400/20 border border-amber-400/50 text-amber-200 font-semibold whitespace-nowrap transition">মডেল টেস্ট (২০ MCQ)</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT CONTAINER
+       ========================================================= -->
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 pt-5">
+
+    <!-- Hero Banner & Search Box (Screen Only) -->
+    <section class="no-print bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 mb-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-800 mb-2">
+            <i class="fa-solid fa-award text-brand-600"></i> Agri Career Bangladesh এক্সক্লুসিভ সাজেশন
+          </span>
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+            BRAC Extension Officer (Microfinance Programme) লিখিত পরীক্ষার পূর্ণাঙ্গ সিলেবাস ও স্টাডি গাইড
+          </h1>
+          <p class="text-sm text-slate-600 mt-1">
+            কৃষি বিমা (ফসল, পশুসম্পদ ও মৎস্য), ক্ষুদ্রঋণ ব্যবস্থাপনা, গাণিতিক বিশ্লেষণ, অনুবাদ ও মাঠপর্যায়ের কেস স্টাডির পূর্ণাঙ্গ নোট।
+          </p>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="mt-4 relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+        <input
+          type="text"
+          id="topic-search"
+          oninput="filterTopics()"
+          placeholder="যেকোনো টপিক খুঁজুন... (যেমন: রবি মৌসুম, ক্ষুরারোগ, WIBI, MRA, প্রিমিয়াম, FGD)"
+          class="w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500"
+        />
+        <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+          <i class="fa-solid fa-circle-xmark"></i>
+        </button>
+      </div>
+
+      <!-- PDF Instruction Tip -->
+      <div class="mt-3 flex items-start sm:items-center justify-between gap-2 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5 text-xs text-amber-900">
+        <div class="flex items-start gap-2">
+          <i class="fa-solid fa-circle-info text-amber-600 mt-0.5"></i>
+          <span>অফলাইনে পড়ার জন্য <strong>"PDF ডাউনলোড"</strong> বাটনে চাপুন এবং প্রিন্ট মেনু থেকে <strong>Save as PDF</strong> নির্বাচন করুন। প্রতিটি পৃষ্ঠায় <strong>Agri Career Bangladesh</strong> ওয়াটারমার্ক যুক্ত থাকবে।</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TABLE OF CONTENTS (সূচিপত্র)
+         ========================================================= -->
+    <section id="toc-section" class="chapter-card bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 mb-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center font-bold text-sm">
+            <i class="fa-solid fa-list-check"></i>
+          </span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">পূর্ণাঙ্গ পরীক্ষার সূচিপত্র (Syllabus Overview)</h2>
+        </div>
+        <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">৬টি অধ্যায়</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <a href="#chapter-1" class="p-3 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/40 transition block">
+          <p class="font-bold text-brand-800">অধ্যায় ১: কৃষি, পশুসম্পদ ও মৎস্য খাতের মৌলিক জ্ঞান</p>
+          <p class="text-xs text-slate-600 mt-0.5">১.১ কৃষি বিজ্ঞান • ১.২ পশুসম্পদ • ১.৩ মৎস্য সম্পদ</p>
+        </a>
+        <a href="#chapter-2" class="p-3 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/40 transition block">
+          <p class="font-bold text-brand-800">অধ্যায় ২: কৃষি বিমা ও ক্ষুদ্রঋণ ব্যবস্থাপনা</p>
+          <p class="text-xs text-slate-600 mt-0.5">২.১ বিমার পরিভাষা • ২.২ WIBI ও বিমার ধরন • ২.৩ ক্ষুদ্রঋণ ও MRA</p>
+        </a>
+        <a href="#chapter-3" class="p-3 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/40 transition block">
+          <p class="font-bold text-brand-800">অধ্যায় ৩: প্রাতিষ্ঠানিক পরিচিতি, সরকারি সংস্থা ও সেফগার্ডিং</p>
+          <p class="text-xs text-slate-600 mt-0.5">৩.১ ব্র্যাক পরিচিতি • ৩.২ DAE, DLS, DoF • ৩.৩ সেফগার্ডিং ও PSEA</p>
+        </a>
+        <a href="#chapter-4" class="p-3 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/40 transition block">
+          <p class="font-bold text-brand-800">অধ্যায় ৪: গাণিতিক যুক্তি ও ডেটা বিশ্লেষণ</p>
+          <p class="text-xs text-slate-600 mt-0.5">৪.১ পাটিগণিত • ৪.২ প্রিমিয়াম ও দাবি হিসাব • ৪.৩ ডেটা ইন্টারপ্রিটেশন</p>
+        </a>
+        <a href="#chapter-5" class="p-3 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/40 transition block">
+          <p class="font-bold text-brand-800">অধ্যায় ৫: ভাষাগত দক্ষতা, প্রতিবেদন ও কেস স্টাডি</p>
+          <p class="text-xs text-slate-600 mt-0.5">৫.১ বাংলা ও ইংরেজি রচনা • ৫.২ অনুবাদ • ৫.৩ FGD ও কেস স্টাডি</p>
+        </a>
+        <a href="#chapter-6" class="p-3 rounded-xl border border-amber-300 bg-amber-50/50 hover:bg-amber-50 transition block">
+          <p class="font-bold text-amber-900">অধ্যায় ৬: পূর্ণাঙ্গ মডেল টেস্ট (সমাধানসহ)</p>
+          <p class="text-xs text-amber-800 mt-0.5">২০টি বাছাইকৃত MCQ ও গুরুত্বপূর্ণ সংক্ষিপ্ত প্রশ্নোত্তর</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 1: কৃষি, পশুসম্পদ ও মৎস্য খাতের মৌলিক জ্ঞান
+         ========================================================= -->
+    <article id="chapter-1" class="chapter-card searchable-chapter bg-white rounded-2xl shadow-sm border border-slate-200 mb-6 overflow-hidden">
+      <!-- Chapter Header -->
+      <div class="bg-brand-50 border-b border-brand-200 px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 cursor-pointer flex-1" onclick="toggleChapter('ch1-body', 'ch1-icon')">
+          <span class="w-9 h-9 rounded-xl bg-brand-700 text-white flex items-center justify-center font-bold text-base flex-shrink-0">১</span>
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-brand-950">অধ্যায় ১: কৃষি, পশুসম্পদ ও মৎস্য খাতের মৌলিক জ্ঞান</h2>
+            <p class="text-xs text-brand-700">Technical Knowledge: Agriculture, Livestock & Fisheries</p>
+          </div>
+        </div>
+        <div class="no-print flex items-center gap-2">
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-800 bg-white px-2.5 py-1.5 rounded-lg border border-brand-200 cursor-pointer select-none">
+            <input type="checkbox" class="chapter-check accent-brand-600 w-4 h-4" data-chapter="ch1" onchange="updateProgress()" />
+            <span class="hidden sm:inline">সম্পন্ন</span>
+          </label>
+          <button onclick="toggleChapter('ch1-body', 'ch1-icon')" class="w-8 h-8 rounded-lg bg-white border border-brand-200 text-brand-800 flex items-center justify-center">
+            <i id="ch1-icon" class="fa-solid fa-chevron-up transition-transform"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chapter Body -->
+      <div id="ch1-body" class="chapter-content p-4 sm:p-6 space-y-6 text-sm sm:text-base">
+
+        <!-- 1.1 Agriculture -->
+        <div class="subtopic-box">
+          <h3 class="text-base sm:text-lg font-bold text-brand-800 border-l-4 border-brand-600 pl-3 mb-3">
+            ১.১ কৃষি বিজ্ঞান (Agriculture)
+          </h3>
+
+          <h4 class="font-bold text-slate-900 mb-2">ক. বাংলাদেশের প্রধান ফসল ও ফসল উৎপাদনের মৌসুম:</h4>
+          <p class="text-slate-700 mb-3">
+            বাংলাদেশের জলবায়ু ও বৃষ্টিপাতের ওপর ভিত্তি করে ফসল উৎপাদনের বছরকে প্রধানত <strong>৩টি মৌসুমে</strong> ভাগ করা হয়। বাংলাদেশের প্রধান খাদ্যশস্য <strong>ধান</strong> (বোরো ধানের উৎপাদন সর্বাধিক) এবং প্রধান অর্থকরী ফসল <strong>পাট, চা ও তামাক</strong>।
+          </p>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200 mb-4">
+            <table class="study-table text-xs sm:text-sm">
+              <thead>
+                <tr>
+                  <th>মৌসুমের নাম</th>
+                  <th>সময়কাল (বাংলা ও ইংরেজি)</th>
+                  <th>আবহাওয়ার বৈশিষ্ট্য</th>
+                  <th>প্রধান ফসলসমূহ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-brand-800">রবি (Rabi)</td>
+                  <td>কার্তিক – ফাল্গুন<br><span class="text-xs text-slate-500">(১৬ অক্টোবর – ১৫ মার্চ)</span></td>
+                  <td>শুষ্ক আবহাওয়া, কম বৃষ্টিপাত, শীতল তাপমাত্রা ও স্বল্প আর্দ্রতা। কৃত্রিম সেচের প্রয়োজন হয়।</td>
+                  <td>বোরো ধান, গম, ভুট্টা, আলু, সরিষা, মসুর, ছোলা, পেঁয়াজ, রসুন, শীতকালীন সবজি (বাঁধাকপি, ফুলকপি, টমেটো)।</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-brand-800">খরিপ-১ (Kharif-1)</td>
+                  <td>চৈত্র – জ্যৈষ্ঠ<br><span class="text-xs text-slate-500">(১৬ মার্চ – ৩০ জুন)</span></td>
+                  <td>প্রাক-বর্ষা মৌসুম; উচ্চ তাপমাত্রা, মাঝে মাঝে কালবৈশাখী ঝড় ও শিলাবৃষ্টি হয়।</td>
+                  <td>আউশ ধান, পাট, তিল, মুগ ডাল, মিষ্টিকুমড়া, পটল, ঢেঁড়স, করলা, কলা, আম, লিচু।</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-brand-800">খরিপ-২ (Kharif-2)</td>
+                  <td>আষাঢ় – আশ্বিন<br><span class="text-xs text-slate-500">(১ জুলাই – ১৫ অক্টোবর)</span></td>
+                  <td>বর্ষা ও বর্ষা-পরবর্তী মৌসুম; প্রচুর বৃষ্টিপাত, উচ্চ আর্দ্রতা ও বন্যার ঝুঁকি থাকে।</td>
+                  <td>রোপা আমন ও বোনা আমন ধান, মাসকলাই, শিম, লাউ, কচু, আদা, হলুদ।</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 class="font-bold text-slate-900 mb-2">খ. প্রাকৃতিক দুর্যোগ ও জলবায়ুজনিত ঝুঁকি (কৃষি বিমার মূল ভিত্তি):</h4>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-700 mb-4">
+            <li><strong>বন্যা ও অতিবৃষ্টি (Flood & Excess Rainfall):</strong> খরিপ-২ মৌসুমে রোপা আমন ধান ও সবজি তলিয়ে পচে যায়। <em>ঝুঁকিপূর্ণ অঞ্চল:</em> হাওর অঞ্চল (আকস্মিক বন্যা বা Flash Flood), মধ্যাঞ্চল ও উত্তরাঞ্চলের নদী অববাহিকা।</li>
+            <li><strong>খরা ও অনাবৃষ্টি (Drought):</strong> মাটিতে রসের অভাবে ফসলের বৃদ্ধি ব্যাহত হয়, ধানের চিটা হয় ও সেচ খরচ বাড়ে। <em>ঝুঁকিপূর্ণ অঞ্চল:</em> বরেন্দ্র অঞ্চল (রাজশাহী, চাঁপাইনবাবগঞ্জ, নওগাঁ)।</li>
+            <li><strong>লবণাক্ততা (Salinity):</strong> জোয়ারের পানি ও জলোচ্ছ্বাসে জমিতে লবণাক্ততা বেড়ে অঙ্কুরোদগম ও ফসলের বৃদ্ধি ব্যাহত হয়। <em>ঝুঁকিপূর্ণ অঞ্চল:</em> সাতক্ষীরা, খুলনা, বাগেরহাট, পটুয়াখালী, বরগুনা।</li>
+            <li><strong>শিলাবৃষ্টি ও কালবৈশাখী (Hailstorm & Nor'wester):</strong> খরিপ-১ মৌসুমে উঠতি বোরো ধান, আম, লিচু ও ভুট্টার মারাত্মক শারীরিক ক্ষতি (Physical Damage) করে।</li>
+          </ul>
+
+          <h4 class="font-bold text-slate-900 mb-2">গ. ফসলের প্রধান রোগবালাই, পোকামাকড় ও প্রতিকার:</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <p class="font-bold text-slate-900 mb-1.5"><i class="fa-solid fa-virus text-red-600 mr-1.5"></i>প্রধান রোগসমূহ ও প্রতিকার</p>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li><strong>ধানের ব্লাস্ট (Blast):</strong> ছত্রাকজনিত (*Pyricularia oryzae*)। পাতায় চোখের মতো দাগ ও শীষের গোড়া পচে চিটা হয়। <em>প্রতিকার:</em> ট্রাইসাইক্লাজল গ্রুপের ছত্রাকনাশক স্প্রে।</li>
+                <li><strong>ব্যাকটেরিয়াজনিত পাতাপোড়া (BLB):</strong> পাতার কিনারা ওপর থেকে নিচে খড়ের মতো শুকিয়ে যায়। <em>প্রতিকার:</em> ইউরিয়া বন্ধ রাখা, পটাশ প্রয়োগ ও জমি শুকানো।</li>
+                <li><strong>নাবি ধ্বসা (Late Blight):</strong> আলু ও টমেটোর ছত্রাকজনিত রোগ। কুয়াশায় পাতায় পানিভেজা দাগ পড়ে পচে যায়। <em>প্রতিকার:</em> ম্যানকোজেব স্প্রে।</li>
+                <li><strong>পাটের কাণ্ডপচা (Stem Rot):</strong> কাণ্ডে কালো দাগ পড়ে গাছ ভেঙে যায়।</li>
+              </ul>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <p class="font-bold text-slate-900 mb-1.5"><i class="fa-solid fa-bug text-amber-600 mr-1.5"></i>ক্ষতিকর পোকামাকড় ও IPM</p>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li><strong>বাদামি গাছফড়িং (BPH / কারেন্ট পোকা):</strong> গোড়ার রস চুষে খায়, ফলে ক্ষেত পুড়ে যাওয়ার মতো শুকিয়ে যায় (<strong>হপার বার্ন</strong>)।</li>
+                <li><strong>মাজরা পোকা (Stem Borer):</strong> কাণ্ড ছিদ্র করে খায়। মাঝের পাতা মরে যায় (<strong>ডেড হার্ট</strong>) ও শীষ সাদা হয়ে যায় (<strong>হোয়াইট হেড</strong>)।</li>
+                <li><strong>ফল ছিদ্রকারী পোকা:</strong> বেগুন, টমেটো ও শিম ছিদ্র করে নষ্ট করে।</li>
+                <li><strong>IPM প্রতিকার:</strong> আলোক ফাঁদ, পার্চিং (ডাল পুঁতে পাখি বসা), ফেরোমন ফাঁদ এবং সর্বশেষে অনুমোদিত কীটনাশক।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.2 Livestock -->
+        <div class="subtopic-box pt-4 border-t border-slate-200">
+          <h3 class="text-base sm:text-lg font-bold text-brand-800 border-l-4 border-brand-600 pl-3 mb-3">
+            ১.২ পশুসম্পদ (Livestock)
+          </h3>
+
+          <h4 class="font-bold text-slate-900 mb-2">ক. গবাদিপশু ও হাঁস-মুরগি পালনের মৌলিক ব্যবস্থাপনা:</h4>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-700 mb-4">
+            <li><strong>গবাদিপশু ব্যবস্থাপনা:</strong> উঁচু ও শুষ্ক বাসস্থান, মেঝেতে ঢাল, পর্যাপ্ত বায়ু চলাচল; সুষম খাদ্যে আঁশজাতীয় (কাঁচা ঘাস, খড়) ও দানাদার খাদ্যের (ভুসি, খৈল) সমন্বয়; নিয়মিত কৃমিনাশক (Deworming) ও জীবাণুনাশক ব্যবহার।</li>
+            <li><strong>ব্রুডিং (Brooding):</strong> মুরগির বাচ্চা ফোটার পর প্রথম ৩–৪ সপ্তাহ কৃত্রিম তাপ দিয়ে উষ্ণ রাখার ব্যবস্থাকে ব্রুডিং বলে।</li>
+            <li><strong>লিটার ও বায়ো-সিকিউরিটি:</strong> মেঝেতে তুষ বা কাঠের গুঁড়ো (লিটার) শুষ্ক রাখা; খামারে প্রবেশপথে ফুট-বাথ (Foot-bath) রাখা ও বহিরাগত নিয়ন্ত্রণ করা।</li>
+          </ul>
+
+          <h4 class="font-bold text-slate-900 mb-2">খ. প্রধান সংক্রামক রোগসমূহ (গবাদিপশু ও হাঁস-মুরগি):</h4>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 mb-3">
+            <table class="study-table text-xs sm:text-sm">
+              <thead>
+                <tr>
+                  <th>রোগের নাম</th>
+                  <th>আক্রান্ত প্রাণী ও জীবাণু</th>
+                  <th>প্রধান লক্ষণ ও সতর্কতা</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-red-700">ক্ষুরারোগ (FMD)</td>
+                  <td>গরু, মহিষ, ছাগল, ভেড়া (ভাইরাস)</td>
+                  <td>তীব্র জ্বর, মুখ থেকে লালা ঝরা, মুখের ভেতর ও খুরের ফাঁকে ফোসকা/ঘা, খুঁড়িয়ে হাঁটা ও দুধ কমে যাওয়া।</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-red-700">তড়কা (Anthrax)</td>
+                  <td>গবাদিপশু ও মানুষ (ব্যাকটেরিয়া)</td>
+                  <td>হঠাৎ তীব্র জ্বর ও দ্রুত মৃত্যু; মৃত্যুর পর নাক-মুখ-পায়ুপথ দিয়ে কালচে রক্ত ঝরে যা জমাট বাঁধে না। <strong>(মৃতদেহ কাটা নিষিদ্ধ, গভীর গর্তে চুন দিয়ে পুঁততে হবে)</strong>।</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-red-700">বাদলা (Black Quarter)</td>
+                  <td>গরু ও বাছুর (ব্যাকটেরিয়া)</td>
+                  <td>উচ্চ জ্বর, ঘাড় বা ঊরুর মাংসপেশি ফুলে যাওয়া এবং ফোলা স্থানে চাপ দিলে <strong>কড়কড় শব্দ</strong> হওয়া।</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-red-700">রানীক্ষেত (Newcastle)</td>
+                  <td>হাঁস-মুরগি (ভাইরাস)</td>
+                  <td>সবুজ-সাদা পাতলা পায়খানা, শ্বাসকষ্ট, ডিম কমে যাওয়া এবং ঘাড় বাঁকা হয়ে যাওয়া বা প্যারালাইসিস।</td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-red-700">বার্ড ফ্লু (Avian Influenza)</td>
+                  <td>হাঁস-মুরগি ও পাখি (ভাইরাস)</td>
+                  <td>অত্যন্ত দ্রুত ব্যাপক মৃত্যুহার, মাথা ও মুখ ফুলে যাওয়া, ঝুঁটিতে নীলচে-কালচে দাগ।</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs sm:text-sm bg-brand-50 border border-brand-200 rounded-xl p-3 text-brand-900">
+            <strong>টিকাদান ও প্রাথমিক চিকিৎসা:</strong> টিকা সবসময় <strong>কোল্ড-চেইন</strong> (নির্দিষ্ট শীতল তাপমাত্রা) বজায় রেখে সংরক্ষণ করতে হবে। অসুস্থ প্রাণীকে টিকা দেওয়া যাবে না। ক্ষুরারোগে পটাশ (KMnO4) দ্রবণ দিয়ে ক্ষত ধুতে হয় এবং যেকোনো সংক্রামক রোগে অসুস্থ প্রাণীকে দ্রুত আলাদা (Isolate) করে ভেটেরিনারি সার্জনের পরামর্শ নিতে হবে।
+          </p>
+        </div>
+
+        <!-- 1.3 Fisheries -->
+        <div class="subtopic-box pt-4 border-t border-slate-200">
+          <h3 class="text-base sm:text-lg font-bold text-brand-800 border-l-4 border-brand-600 pl-3 mb-3">
+            ১.৩ মৎস্য সম্পদ (Fisheries)
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <p class="font-bold text-slate-900 mb-1.5">ক. আদর্শ পুকুর প্রস্তুতি ও আধুনিক চাষ পদ্ধতি</p>
+              <ul class="list-disc pl-4 space-y-1 text-xs sm:text-sm text-slate-700">
+                <li><strong>পুকুর প্রস্তুতি:</strong> পাড় মেরামত, জলজ আগাছা পরিষ্কার, রাক্ষুসে ও অবাঞ্ছিত মাছ (শোল, বোয়াল, টাকি) অপসারণ, শতাংশ প্রতি ১ কেজি হারে চুন (CaO) প্রয়োগ এবং এর ৫–৭ দিন পর জৈব ও রাসায়নিক সার প্রয়োগ করে প্রাকৃতিক খাদ্য (প্ল্যাঙ্কটন) তৈরি।</li>
+                <li><strong>আধুনিক চাষ পদ্ধতি:</strong> কার্প জাতীয় মাছের মিশ্র চাষ (রুই, কাতলা, মৃগেল, সিলভার কার্প—পুকুরের তিন স্তরের খাবার ব্যবহারের জন্য), মনোসেক্স তেলাপিয়া চাষ, পাঙ্গাস ও কই চাষ, খাঁচায় মাছ চাষ ও বায়োফ্লক প্রযুক্তি।</li>
+              </ul>
+            </div>
+
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <p class="font-bold text-slate-900 mb-1.5">খ. পানির আদর্শ গুণাগুণ (Water Quality)</p>
+              <ul class="list-disc pl-4 space-y-1 text-xs sm:text-sm text-slate-700">
+                <li><strong>পানির pH:</strong> আদর্শ মাত্রা <strong>৬.৫ – ৮.৫</strong> (সামান্য ক্ষারীয় পানি মাছ চাষের জন্য উত্তম)।</li>
+                <li><strong>দ্রবীভূত অক্সিজেন (DO):</strong> কমপক্ষে <strong>৫.০ ppm (মি.গ্রা./লিটার)</strong> বা তার বেশি থাকা জরুরি। ভোরে অক্সিজেন সবচেয়ে কম থাকে।</li>
+                <li><strong>তাপমাত্রা ও স্বচ্ছতা:</strong> আদর্শ তাপমাত্রা ২৫°–৩০° সে. এবং সেকি ডিস্ক স্বচ্ছতা ২৫–৩০ সে.মি.।</li>
+                <li><strong>অ্যামোনিয়া:</strong> ০.০২ ppm-এর নিচে থাকা নিরাপদ।</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700">
+            <strong>গ. মাছের প্রধান রোগ ও প্রাকৃতিক দুর্যোগ ঝুঁকি:</strong> শীতকালে ছত্রাক ও ব্যাকটেরিয়াজনিত <strong>ক্ষত রোগ (EUS)</strong>, পাখনা ও লেজ পচা রোগ, ফুলকা পচা এবং <strong>আরগুলাস (মাছের উকুন)</strong> বেশি দেখা যায়। প্রতিকার হিসেবে পুকুরে চুন, লবণ ও পটাশ প্রয়োগ করা হয়। এছাড়া অতিবৃষ্টি বা বন্যায় পুকুর ডুবে মাছ ভেসে যাওয়া এবং খরায় পানি শুকিয়ে অক্সিজেন সংকটে মাছ মারা যাওয়া মৎস্য বিমার প্রধান ঝুঁকি।
+          </p>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- =========================================================
+         CHAPTER 2: কৃষি বিমা ও ক্ষুদ্রঋণ ব্যবস্থাপনা
+         ========================================================= -->
+    <article id="chapter-2" class="chapter-card searchable-chapter bg-white rounded-2xl shadow-sm border border-slate-200 mb-6 overflow-hidden">
+      <div class="bg-brand-50 border-b border-brand-200 px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 cursor-pointer flex-1" onclick="toggleChapter('ch2-body', 'ch2-icon')">
+          <span class="w-9 h-9 rounded-xl bg-brand-700 text-white flex items-center justify-center font-bold text-base flex-shrink-0">২</span>
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-brand-950">অধ্যায় ২: কৃষি বিমা ও ক্ষুদ্রঋণ ব্যবস্থাপনা</h2>
+            <p class="text-xs text-brand-700">Agricultural Insurance (WIBI) & Microfinance Operations</p>
+          </div>
+        </div>
+        <div class="no-print flex items-center gap-2">
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-800 bg-white px-2.5 py-1.5 rounded-lg border border-brand-200 cursor-pointer select-none">
+            <input type="checkbox" class="chapter-check accent-brand-600 w-4 h-4" data-chapter="ch2" onchange="updateProgress()" />
+            <span class="hidden sm:inline">সম্পন্ন</span>
+          </label>
+          <button onclick="toggleChapter('ch2-body', 'ch2-icon')" class="w-8 h-8 rounded-lg bg-white border border-brand-200 text-brand-800 flex items-center justify-center">
+            <i id="ch2-icon" class="fa-solid fa-chevron-up transition-transform"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="ch2-body" class="chapter-content p-4 sm:p-6 space-y-6 text-sm sm:text-base">
+        <!-- 2.1 Insurance Terms -->
+        <div class="subtopic-box">
+          <h3 class="text-base sm:text-lg font-bold text-brand-800 border-l-4 border-brand-600 pl-3 mb-3">
+            ২.১ বিমার মৌলিক পরিভাষা (Key Insurance Terminologies)
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+              <strong class="text-brand-800">১. বিমা (Insurance):</strong> নির্দিষ্ট অর্থের (প্রিমিয়াম) বিনিময়ে ভবিষ্যতের অনিশ্চিত আর্থিক ক্ষতির ঝুঁকি বিমাকারী প্রতিষ্ঠানের ওপর হস্তান্তর করার আইনি চুক্তি।
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+              <strong class="text-brand-800">২. প্রিমিয়াম (Premium):</strong> বিমা সুরক্ষা পাওয়ার বিনিময়ে বিমাগ্রহীতা (কৃষক) বিমা কোম্পানিকে যে নির্দিষ্ট অর্থ প্রদান করেন।
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+              <strong class="text-brand-800">৩. বিমাকৃত অঙ্ক (Sum Insured):</strong> বিমা পলিসির অধীনে সর্বোচ্চ যে পরিমাণ আর্থিক ক্ষতিপূরণের সুরক্ষা দেওয়া হয়।
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+              <strong class="text-brand-800">৪. দাবি নিষ্পত্তি (Claim Settlement):</strong> চুক্তিবদ্ধ ঝুঁকির কারণে ক্ষতি হলে বিমা কোম্পানি কর্তৃক যাচাই-বাছাই শেষে কৃষককে ক্ষতিপূরণ প্রদানের প্রক্রিয়া।
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+              <strong class="text-brand-800">৫. ইনডেমনিটি (Indemnity):</strong> প্রকৃত ক্ষতির সমপরিমাণ অর্থ ফিরিয়ে দিয়ে বিমাগ্রহীতাকে পূর্বের আর্থিক অবস্থায় ফিরিয়ে আনার নীতি (বিমা থেকে মুনাফা করা যায় না)।
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+              <strong class="text-brand-800">৬. ডিডাক্টিবল (Deductible):</strong> মোট ক্ষতির যে ন্যূনতম অংশ বিমাগ্রহীতা নিজে বহন করেন এবং বাকি অংশ বিমা কোম্পানি পরিশোধ করে।
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.2 Types of Agricultural Insurance -->
+        <div class="subtopic-box pt-4 border-t border-slate-200">
+          <h3 class="text-base sm:text-lg font-bold text-brand-800 border-l-4 border-brand-600 pl-3 mb-3">
+            ২.২ কৃষি বিমার প্রকারভেদ ও কার্যপ্রণালী
+          </h3>
+          <ul class="space-y-2.5 text-slate-700">
+            <li>
+              <strong>১. ফসল বিমা (Crop Insurance):</strong> বন্যা, খরা, শিলাবৃষ্টি বা ঘূর্ণিঝড়ে ফসলের উৎপাদন বা বিনিয়োগ নষ্ট হলে এই বিমার মাধ্যমে ক্ষতিপূরণ দেওয়া হয়।
+            </li>
+            <li>
+              <strong>২. পশুসম্পদ বিমা (Livestock Insurance):</strong> গবাদিপশু (বিশেষত দুগ্ধবতী গাভী ও মোটাতাজাকরণ গরু) রোগ বা দুর্ঘটনায় মারা গেলে মালিককে ক্ষতিপূরণ দেওয়া হয়। পশু শনাক্তকরণের জন্য কানে <strong>ইয়ার ট্যাগ (Ear Tag)</strong> বা ডিজিটাল মাইক্রোচিপ লাগানো বাধ্যতামূলক এবং মৃত্যুর পর ভেটেরিনারি সার্জনের প্রত্যয়নপত্র লাগে।
+            </li>
+            <li>
+              <strong>৩. মৎস্য বিমা (Aquaculture Insurance):</strong> বন্যায় পুকুর ভেসে যাওয়া বা প্রাকৃতিক দুর্যোগে মাছ মারা গেলে চাষিকে আর্থিক সুরক্ষা দেয়।
+            </li>
+            <li class="bg-amber-50 border border-amber-200 p-3.5 rounded-xl">
+              <strong class="text-amber-900">৪. আবহাওয়া-সূচক ভিত্তিক বিমা (Weather Index-Based Insurance - WIBI):</strong>
+              <p class="mt-1 text-xs sm:text-sm text-slate-800">
+                এটি একটি আধুনিক বিমা পদ্ধতি যেখানে প্রতিটি কৃষকের জমিতে গিয়ে আলাদাভাবে ক্ষয়ক্ষতি পরিমাপের পরিবর্তে স্থানীয় স্বয়ংক্রিয় আবহাওয়া স্টেশন বা স্যাটেলাইটের <strong>বৃষ্টিপাত, তাপমাত্রা বা বন্যার পানির উচ্চতার</strong> তথ্যের ওপর ভিত্তি করে ক্ষতিপূরণ নির্ধারিত হয়। কোনো নির্দিষ্ট এলাকায় বৃষ্টিপাত নির্ধারিত সীমার নিচে (খরা) বা ওপরে (অতিবৃষ্টি) গেলে ঐ এলাকার সব নিবন্ধিত কৃষক স্বয়ংক্রিয়ভাবে দ্রুত দাবি নিষ্পত্তির অর্থ পান। এতে নৈতিক ঝুঁকি (Moral Hazard) কমে এবং খরচ সাশ্রয় হয়।
+              </p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 2.3 Microfinance & MRA -->
+        <div class="subtopic-box pt-4 border-t border-slate-200">
+          <h3 class="text-base sm:text-lg font-bold text-brand-800 border-l-4 border-brand-600 pl-3 mb-3">
+            ২.৩ ক্ষুদ্রঋণ (Microfinance) ও MRA পরিচিতি
+          </h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+            <li><strong>ক্ষুদ্রঋণ (Microfinance):</strong> জামানত ছাড়া বা সহজ শর্তে নিম্নআয়ের প্রান্তিক জনগোষ্ঠী ও ক্ষুদ্র উদ্যোক্তাদের আয়বর্ধক কর্মকাণ্ডের জন্য প্রদত্ত ছোট অঙ্কের ঋণ, সঞ্চয় এবং ক্ষুদ্রবিমা সেবা।</li>
+            <li><strong>ক্রেডিট-লিঙ্কড ইনস্যুরেন্স (Credit-Linked Insurance):</strong> ঋণগ্রহীতা কৃষক ঋণ নেওয়ার সাথে সাথে বিমার আওতায় আসেন। প্রাকৃতিক দুর্যোগে ফসল বা পশু নষ্ট হলে বিমার অর্থ থেকে ঋণের কিস্তি সমন্বয় বা ক্ষতিপূরণ দেওয়া হয়, ফলে কৃষক ঋণখেলাপি হওয়া থেকে রক্ষা পান।</li>
+            <li><strong>মাইক্রোক্রেডিট রেগুলেটরি অথরিটি (MRA):</strong> বাংলাদেশে ক্ষুদ্রঋণ প্রতিষ্ঠানের (MFI) কার্যক্রম নিয়ন্ত্রণ, তদারকি ও সনদ প্রদানের জন্য <strong>২০০৬ সালে</strong> MRA গঠিত হয়। ব্র্যাকের MRA সনদ নম্বর <strong>00488-00186-00065</strong>।</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- =========================================================
+         CHAPTER 3: প্রাতিষ্ঠানিক পরিচিতি, সরকারি সংস্থা ও সেফগার্ডিং
+         ========================================================= -->
+    <article id="chapter-3" class="chapter-card searchable-chapter bg-white rounded-2xl shadow-sm border border-slate-200 mb-6 overflow-hidden">
+      <div class="bg-brand-50 border-b border-brand-200 px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 cursor-pointer flex-1" onclick="toggleChapter('ch3-body', 'ch3-icon')">
+          <span class="w-9 h-9 rounded-xl bg-brand-700 text-white flex items-center justify-center font-bold text-base flex-shrink-0">৩</span>
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-brand-950">অধ্যায় ৩: ব্র্যাক পরিচিতি, সরকারি সংস্থা ও সেফগার্ডিং</h2>
+            <p class="text-xs text-brand-700">BRAC Profile, Govt. Stakeholders & Safeguarding Policy</p>
+          </div>
+        </div>
+        <div class="no-print flex items-center gap-2">
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-800 bg-white px-2.5 py-1.5 rounded-lg border border-brand-200 cursor-pointer select-none">
+            <input type="checkbox" class="chapter-check accent-brand-600 w-4 h-4" data-chapter="ch3" onchange="updateProgress()" />
+            <span class="hidden sm:inline">সম্পন্ন</span>
+          </label>
+          <button onclick="toggleChapter('ch3-body', 'ch3-icon')" class="w-8 h-8 rounded-lg bg-white border border-brand-200 text-brand-800 flex items-center justify-center">
+            <i id="ch3-icon" class="fa-solid fa-chevron-up transition-transform"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="ch3-body" class="chapter-content p-4 sm:p-6 space-y-6 text-sm sm:text-base">
+        <!-- 3.1 BRAC -->
+        <div class="subtopic-box">
+          <h3 class="text-base sm:text-lg font-bold text-brand-800 border-l-4 border-brand-600 pl-3 mb-2">
+            ৩.১ ব্র্যাক (BRAC) পরিচিতি ও সহযোগী কর্মসূচি
+          </h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+            <li><strong>প্রতিষ্ঠা:</strong> ১৯৭২ সালে স্যার ফজলে হাসান আবেদ সুনামগঞ্জের শাল্লায় মুক্তিযুদ্ধ-পরবর্তী ত্রাণ ও পুনর্বাসন সংস্থা হিসেবে ব্র্যাক প্রতিষ্ঠা করেন।</li>
+            <li><strong>ভিশন (Vision):</strong> এমন একটি পৃথিবী যেখানে কোনো শোষণ ও বৈষম্য থাকবে না এবং প্রতিটি মানুষ তার নিজস্ব সম্ভাবনা বিকাশের সুযোগ পাবে।</li>
+            <li><strong>মিশন (Mission):</strong> দারিদ্র্য, অশিক্ষা, ব্যাধি এবং সামাজিক অবিচারের বিরুদ্ধে লড়াই করে দরিদ্র ও বঞ্চিত মানুষের ক্ষমতায়ন করা।</li>
+            <li><strong>মাইক্রোফাইন্যান্স ও কৃষি বিমা:</strong> ব্র্যাক বিশ্বের অন্যতম বৃহৎ ক্ষুদ্রঋণ প্রদানকারী সংস্থা। প্রগতি, দাবি, বর্গাচাষী উন্নয়ন প্রকল্প (BCUP) এবং কৃষি বিমা পাইলটিংয়ের মাধ্যমে প্রান্তিক কৃষকদের জলবায়ু ও উৎপাদন ঝুঁকি কমাতে কাজ করছে।</li>
+            <li><strong>সহযোগী প্রোগ্রাম (বিজ্ঞপ্তিতে উল্লিখিত):</strong> <strong>BRAC Seed & Agro Enterprise</strong> (উন্নত মানের বীজ), <strong>IDP</strong> (Integrated Development Programme - হাওর ও চরাঞ্চলের সমন্বিত উন্নয়ন), <strong>CCP</strong> (Climate Change Programme - জলবায়ু পরিবর্তন অভিযোজন), এবং <strong>BRAC AI</strong> (Artificial Insemination - গবাদিপশুর কৃত্রিম প্রজনন)।</li>
+          </ul>
+        </div>
+
+        <!-- 3.2 Govt Stakeholders -->
+        <div class="subtopic-box pt-4 border-t border-slate-200">
+          <h3 class="text-base sm:text-lg font-bold text-brand-800 border-l-4 border-brand-600 pl-3 mb-2">
+            ৩.২ সরকারি অংশীদার সংস্থা ও মাঠপর্যায়ের সমন্বয়
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+              <p class="font-bold text-brand-800 mb-1">কৃষি সম্প্রসারণ অধিদপ্তর (DAE)</p>
+              <p class="text-slate-700">উপজেলা কৃষি অফিসার ও উপসহকারী কৃষি কর্মকর্তাদের (SAAO) সাথে সমন্বয় করে ফসল উৎপাদন, দুর্যোগের ক্ষয়ক্ষতি নিরূপণ ও কৃষক দল গঠনে সহায়তা নেওয়া।</p>
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+              <p class="font-bold text-brand-800 mb-1">প্রাণিসম্পদ অধিদপ্তর (DLS)</p>
+              <p class="text-slate-700">উপজেলা প্রাণিসম্পদ কর্মকর্তা ও ভেটেরিনারি সার্জনের মাধ্যমে গবাদিপশুর টিকাদান, স্বাস্থ্য পরীক্ষা এবং পশুর মৃত্যুর প্রত্যয়নপত্র সংগ্রহ।</p>
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+              <p class="font-bold text-brand-800 mb-1">মৎস্য অধিদপ্তর (DoF)</p>
+              <p class="text-slate-700">উপজেলা মৎস্য কর্মকর্তার সাথে সমন্বয় করে নিবন্ধিত মৎস্য চাষিদের কারিগরি পরামর্শ ও দুর্যোগজনিত ক্ষতি যাচাই করা।</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.3 Safeguarding -->
+        <div class="subtopic-box pt-4 border-t border-slate-200">
+          <h3 class="text-base sm:text-lg font-bold text-brand-800 border-l-4 border-brand-600 pl-3 mb-2">
+            ৩.৩ সেফগার্ডিং ও নৈতিকতা (Safeguarding & PSEA)
+          </h3>
+          <p class="text-slate-700 mb-2">
+            ব্র্যাকের প্রতিটি কর্মীর জন্য <strong>সেফগার্ডিং নীতিমালা</strong> মেনে চলা বাধ্যতামূলক। এর মূল দিকগুলো হলো:
+          </p>
+          <ul class="list-disc pl-5 space-y-1 text-slate-700">
+            <li><strong>সুরক্ষা নিশ্চিতকরণ:</strong> শিশু, নারী, প্রতিবন্ধী ব্যক্তি এবং কর্মসূচির সকল অংশগ্রহণকারীকে যেকোনো ধরনের শারীরিক, মানসিক ও আর্থিক শোষণ, নির্যাতন ও অবহেলা থেকে রক্ষা করা।</li>
+            <li><strong>PSEA (Protection from Sexual Exploitation and Abuse):</strong> যৌন শোষণ ও নির্যাতনের বিরুদ্ধে ব্র্যাকের <strong>জিরো টলারেন্স (Zero Tolerance)</strong> নীতি রয়েছে। ত্রাণ, ঋণ বা বিমা সুবিধার বিনিময়ে কোনো অনৈতিক সুবিধা দাবি করা কঠোরভাবে দণ্ডনীয়।</li>
+            <li><strong>রিপোর্টিং:</strong> কোনো সেফগার্ডিং লঙ্ঘনের ঘটনা দেখলে বা জানলে গোপনীয়তা বজায় রেখে নির্ধারিত সেফগার্ডিং ফোকাল পারসন বা হটলাইনে দ্রুত রিপোর্ট করা।</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- =========================================================
+         CHAPTER 4: গাণিতিক যুক্তি ও ডেটা বিশ্লেষণ
+         ========================================================= -->
+    <article id="chapter-4" class="chapter-card searchable-chapter bg-white rounded-2xl shadow-sm border border-slate-200 mb-6 overflow-hidden">
+      <div class="bg-brand-50 border-b border-brand-200 px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 cursor-pointer flex-1" onclick="toggleChapter('ch4-body', 'ch4-icon')">
+          <span class="w-9 h-9 rounded-xl bg-brand-700 text-white flex items-center justify-center font-bold text-base flex-shrink-0">৪</span>
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-brand-950">অধ্যায় ৪: গাণিতিক যুক্তি ও ডেটা বিশ্লেষণ</h2>
+            <p class="text-xs text-brand-700">Practical Math (Insurance Premium, Claim) & Data Interpretation</p>
+          </div>
+        </div>
+        <div class="no-print flex items-center gap-2">
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-800 bg-white px-2.5 py-1.5 rounded-lg border border-brand-200 cursor-pointer select-none">
+            <input type="checkbox" class="chapter-check accent-brand-600 w-4 h-4" data-chapter="ch4" onchange="updateProgress()" />
+            <span class="hidden sm:inline">সম্পন্ন</span>
+          </label>
+          <button onclick="toggleChapter('ch4-body', 'ch4-icon')" class="w-8 h-8 rounded-lg bg-white border border-brand-200 text-brand-800 flex items-center justify-center">
+            <i id="ch4-icon" class="fa-solid fa-chevron-up transition-transform"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="ch4-body" class="chapter-content p-4 sm:p-6 space-y-6 text-sm sm:text-base">
+        <!-- 4.1 Formulas -->
+        <div class="subtopic-box">
+          <h3 class="text-base sm:text-lg font-bold text-brand-800 border-l-4 border-brand-600 pl-3 mb-2">
+            ৪.১ প্রয়োজনীয় গাণিতিক সূত্রাবলি
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+            <div>• <strong>সরল মুনাফা (I):</strong> \(I = \frac{P \times n \times r}{100}\)</div>
+            <div>• <strong>চক্রবৃদ্ধি মূলধন (C):</strong> \(C = P(1 + \frac{r}{100})^n\)</div>
+            <div>• <strong>বিমা প্রিমিয়াম:</strong> \(\text{বিমাকৃত অঙ্ক} \times \text{প্রিমিয়াম হার (\%)} \)</div>
+            <div>• <strong>নিট দাবি পরিশোধ:</strong> \(\text{মোট নির্ণীত ক্ষতি} - \text{ডিডাক্টিবল}\)</div>
+          </div>
+        </div>
+
+        <!-- 4.2 Solved Practical Math -->
+        <div class="subtopic-box pt-4 border-t border-slate-200">
+          <h3 class="text-base sm:text-lg font-bold text-brand-800 border-l-4 border-brand-600 pl-3 mb-3">
+            ৪.২ বিমা ও ঋণ সংক্রান্ত সমাধানসহ নমুনা অঙ্ক
+          </h3>
+
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+              <p class="font-bold text-slate-900">সমস্যা ১ (পশুসম্পদ বিমা প্রিমিয়াম ও দাবি হিসাব):</p>
+              <p class="text-slate-700 mt-1">একজন খামারি ৮০,০০০ টাকা মূল্যের একটি গাভীর জন্য বার্ষিক ৩.৫% প্রিমিয়াম হারে পশুসম্পদ বিমা করলেন। যদি ১০% ডিডাক্টিবল শর্তে গাভীটি মারা যায়, তবে খামারি কত টাকা প্রিমিয়াম দিয়েছিলেন এবং দাবি নিষ্পত্তি বাবদ নিট কত টাকা পাবেন?</p>
+              <div class="mt-2 p-2.5 bg-brand-50 rounded-lg text-xs sm:text-sm text-brand-950">
+                <strong>সমাধান:</strong><br>
+                • প্রদত্ত প্রিমিয়াম = ৮০,০০০ × (৩.৫ / ১০০) = <strong>২,৮০০ টাকা</strong>।<br>
+                • ডিডাক্টিবল (১০%) = ৮০,০০০ × (১০ / ১০০) = ৮,০০০ টাকা।<br>
+                • নিট দাবি প্রাপ্তি = ৮০,০০০ - ৮,০০০ = <strong>৭২,০০০ টাকা</strong>।
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+              <p class="font-bold text-slate-900">সমস্যা ২ (ফসল বিমা ও ভর্তুকি হিসাব):</p>
+              <p class="text-slate-700 mt-1">একজন কৃষক ২ একর জমিতে বোরো ধানের জন্য একর প্রতি ২৫,০০০ টাকা হারে বিমা করলেন। প্রিমিয়ামের হার ৪% এবং সরকার/প্রকল্প থেকে প্রিমিয়ামের ওপর ৩০% ভর্তুকি দেওয়া হলে কৃষককে নিজ পকেট থেকে কত টাকা প্রিমিয়াম দিতে হবে?</p>
+              <div class="mt-2 p-2.5 bg-brand-50 rounded-lg text-xs sm:text-sm text-brand-950">
+                <strong>সমাধান:</strong><br>
+                • ২ একরের মোট বিমাকৃত অঙ্ক = ২ × ২৫,০০০ = ৫০,০০০ টাকা।<br>
+                • মোট প্রিমিয়াম (৪%) = ৫০,০০০ × (৪ / ১০০) = ২,০০০ টাকা।<br>
+                • ভর্তুকি বাদে কৃষকের প্রদেয় অংশ (১০০% - ৩০% = ৭০%) = ২,০০০ × (৭০ / ১০০) = <strong>১,৪০০ টাকা</strong>।
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-white">
+              <p class="font-bold text-slate-900">সমস্যা ৩ (ক্ষুদ্রঋণের কিস্তি নির্ণয়):</p>
+              <p class="text-slate-700 mt-1">একজন কৃষক ব্র্যাক থেকে ১২% সরল সার্ভিস চার্জে ১ বছরের জন্য ৪০,০০০ টাকা কৃষি ঋণ নিলেন। তিনি ৪৪টি সমান সাপ্তাহিক কিস্তিতে ঋণ পরিশোধ করলে প্রতি সপ্তাহে কত টাকা কিস্তি দিতে হবে?</p>
+              <div class="mt-2 p-2.5 bg-brand-50 rounded-lg text-xs sm:text-sm text-brand-950">
+                <strong>সমাধান:</strong><br>
+                • ১ বছরের সার্ভিস চার্জ = ৪০,০০০ × (১২ / ১০০) = ৪,৮০০ টাকা।<br>
+                • সুদ-আসলে মোট পরিশোধযোগ্য অর্থ = ৪০,০০০ + ৪,৮০০ = ৪৪,৮০০ টাকা।<br>
+                • সাপ্তাহিক কিস্তির পরিমাণ = ৪৪,৮০০ ÷ ৪৪ = <strong>১,০১৮.১৮ টাকা (প্রায় ১,০১৮ টাকা)</strong>।
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.3 Data Interpretation -->
+        <div class="subtopic-box pt-4 border-t border-slate-200">
+          <h3 class="text-base sm:text-lg font-bold text-brand-800 border-l-4 border-brand-600 pl-3 mb-2">
+            ৪.৩ ডেটা ইন্টারপ্রিটেশন (Data Interpretation)
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-700 mb-2">নিচের সারণিটি লক্ষ্য করে প্রশ্নগুলোর উত্তর অনুশীলন করুন:</p>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 mb-3">
+            <table class="study-table text-xs sm:text-sm">
+              <thead>
+                <tr>
+                  <th>শাখার নাম</th>
+                  <th>নিবন্ধিত কৃষক</th>
+                  <th>সংগৃহীত প্রিমিয়াম (টাকা)</th>
+                  <th>দাবি দাখিলকারী কৃষক</th>
+                  <th>দাবি নিষ্পত্তি (টাকা)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>সুনামগঞ্জ সদর</td>
+                  <td>৪০০</td>
+                  <td>১,২০,০০০</td>
+                  <td>৮০</td>
+                  <td>২,৪০,০০০</td>
+                </tr>
+                <tr>
+                  <td>রাজশাহী পবা</td>
+                  <td>৫০০</td>
+                  <td>১,৫০,০০০</td>
+                  <td>৫০</td>
+                  <td>১,২৫,০০০</td>
+                </tr>
+                <tr>
+                  <td>সাতক্ষীরা শ্যামনগর</td>
+                  <td>৩০০</td>
+                  <td>৯০,০০০</td>
+                  <td>৬০</td>
+                  <td>১,৮০,০০০</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs sm:text-sm space-y-1">
+            <p><strong>প্রশ্ন ১:</strong> কোন শাখায় দাবি দাখিলকারী কৃষকের শতকরা হার সবচেয়ে বেশি? <br><span class="text-brand-700 font-semibold">উত্তর:</span> সুনামগঞ্জ সদর ও সাতক্ষীরা শ্যামনগর উভয় শাখায় সর্বোচ্চ ২০% করে [(৮০/৪০০)×১০০ = ২০% এবং (৬০/৩০০)×১০০ = ২০%]।</p>
+            <p><strong>প্রশ্ন ২:</strong> তিনটি শাখায় মোট সংগৃহীত প্রিমিয়াম এবং মোট দাবি নিষ্পত্তির অনুপাত কত? <br><span class="text-brand-700 font-semibold">উত্তর:</span> মোট প্রিমিয়াম = ৩,৬০,০০০ টাকা; মোট দাবি = ৫,৪৫,০০০ টাকা। অনুপাত = ৩৬০ : ৫৪৫ = <strong>৭২ : ১০৯</strong>।</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- =========================================================
+         CHAPTER 5: ভাষাগত দক্ষতা, প্রতিবেদন ও কেস স্টাডি
+         ========================================================= -->
+    <article id="chapter-5" class="chapter-card searchable-chapter bg-white rounded-2xl shadow-sm border border-slate-200 mb-6 overflow-hidden">
+      <div class="bg-brand-50 border-b border-brand-200 px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 cursor-pointer flex-1" onclick="toggleChapter('ch5-body', 'ch5-icon')">
+          <span class="w-9 h-9 rounded-xl bg-brand-700 text-white flex items-center justify-center font-bold text-base flex-shrink-0">৫</span>
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-brand-950">অধ্যায় ৫: ভাষাগত দক্ষতা, প্রতিবেদন ও কেস স্টাডি</h2>
+            <p class="text-xs text-brand-700">Bangla & English Essay, Translation, FGD & Field Case Study</p>
+          </div>
+        </div>
+        <div class="no-print flex items-center gap-2">
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-800 bg-white px-2.5 py-1.5 rounded-lg border border-brand-200 cursor-pointer select-none">
+            <input type="checkbox" class="chapter-check accent-brand-600 w-4 h-4" data-chapter="ch5" onchange="updateProgress()" />
+            <span class="hidden sm:inline">সম্পন্ন</span>
+          </label>
+          <button onclick="toggleChapter('ch5-body', 'ch5-icon')" class="w-8 h-8 rounded-lg bg-white border border-brand-200 text-brand-800 flex items-center justify-center">
+            <i id="ch5-icon" class="fa-solid fa-chevron-up transition-transform"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="ch5-body" class="chapter-content p-4 sm:p-6 space-y-6 text-sm sm:text-base">
+        <!-- 5.1 Paragraphs -->
+        <div class="subtopic-box">
+          <h3 class="text-base sm:text-lg font-bold text-brand-800 border-l-4 border-brand-600 pl-3 mb-3">
+            ৫.১ বাংলা ও ইংরেজি অনুচ্ছেদ (নমুনা উত্তরসহ)
+          </h3>
+
+          <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 mb-3">
+            <p class="font-bold text-slate-900 mb-1">ক. বাংলা অনুচ্ছেদ: প্রান্তিক কৃষকদের ঝুঁকি মোকাবিলায় কৃষি বিমার গুরুত্ব</p>
+            <p class="text-xs sm:text-sm text-slate-700 text-justify">
+              বাংলাদেশ একটি কৃষিপ্রধান দেশ হলেও ভৌগোলিক অবস্থানের কারণে এ দেশের কৃষি খাত প্রতিনিয়ত বন্যা, খরা, ঘূর্ণিঝড় ও লবণাক্ততার মতো প্রাকৃতিক দুর্যোগের সম্মুখীন হয়। একটি মাত্র প্রাকৃতিক দুর্যোগ প্রান্তিক কৃষকের সারা বছরের পুঁজি ও শ্রম মুহূর্তেই ধ্বংস করে দিতে পারে, যার ফলে তারা ঋণগ্রস্ত হয়ে পড়েন। এই আর্থিক ঝুঁকি মোকাবিলায় <strong>কৃষি বিমা (Agricultural Insurance)</strong> একটি অত্যন্ত কার্যকর সুরক্ষা কবচ। নামমাত্র প্রিমিয়ামের বিনিময়ে ফসল, পশুসম্পদ ও মৎস্য খাতকে বিমার আওতায় আনলে দুর্যোগ-পরবর্তী সময়ে কৃষক দ্রুত ক্ষতিপূরণ পান। এর ফলে কৃষকের বিনিয়োগ সুরক্ষিত থাকে, আধুনিক প্রযুক্তিতে চাষে উৎসাহ বাড়ে এবং গ্রামীণ অর্থনীতি স্থিতিশীল হয়।
+            </p>
+          </div>
+
+          <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+            <p class="font-bold text-slate-900 mb-1">খ. English Paragraph: Role of Agricultural Insurance in Climate Resilience</p>
+            <p class="text-xs sm:text-sm text-slate-700 text-justify">
+              Agriculture is the backbone of Bangladesh's economy, yet smallholder farmers remain highly vulnerable to climate-induced shocks such as flash floods, droughts, salinity, and cyclones. A single disaster can wipe out a farmer's entire seasonal investment, pushing them into a cycle of debt. Agricultural insurance—particularly Weather Index-Based Insurance (WIBI)—acts as a vital financial safety net. By paying a nominal premium, farmers can protect their crops, livestock, and fisheries against unforeseen losses. Timely claim settlements enable farmers to recover quickly, adopt modern agricultural inputs with confidence, and build long-term climate resilience in rural communities.
+            </p>
+          </div>
+        </div>
+
+        <!-- 5.2 Translation -->
+        <div class="subtopic-box pt-4 border-t border-slate-200">
+          <h3 class="text-base sm:text-lg font-bold text-brand-800 border-l-4 border-brand-600 pl-3 mb-3">
+            ৫.২ গুরুত্বপূর্ণ অনুবাদ অনুশীলন (Bangla ↔ English)
+          </h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="study-table text-xs sm:text-sm">
+              <thead>
+                <tr>
+                  <th>বাংলা বাক্য</th>
+                  <th>ইংরেজি অনুবাদ (English Translation)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>১. কৃষি বিমা প্রান্তিক কৃষকদের আর্থিক ঝুঁকি কমাতে সাহায্য করে।</td>
+                  <td>Agricultural insurance helps reduce the financial risks of smallholder farmers.</td>
+                </tr>
+                <tr>
+                  <td>২. আকস্মিক বন্যায় হাওর অঞ্চলের বোরো ধানের ব্যাপক ক্ষতি হয়েছে।</td>
+                  <td>Flash floods have caused extensive damage to Boro paddy in the haor region.</td>
+                </tr>
+                <tr>
+                  <td>৩. সময়মতো টিকা প্রদান করলে গবাদিপশুর মৃত্যুহার কমানো সম্ভব।</td>
+                  <td>Timely vaccination can reduce the mortality rate of livestock.</td>
+                </tr>
+                <tr>
+                  <td>৪. আবহাওয়া-সূচক ভিত্তিক বিমায় দাবি নিষ্পত্তি প্রক্রিয়া দ্রুত ও স্বচ্ছ হয়।</td>
+                  <td>The claim settlement process is fast and transparent in Weather Index-Based Insurance.</td>
+                </tr>
+                <tr>
+                  <td>৫. মাঠপর্যায়ে কৃষকদের সচেতন করতে ফোকাস গ্রুপ ডিসকাশন (FGD) জরুরি।</td>
+                  <td>Focus Group Discussions (FGDs) are essential to raise awareness among farmers at the field level.</td>
+                </tr>
+                <tr>
+                  <td>৬. ব্র্যাক ক্ষুদ্রঋণ ও কৃষি বিমার মাধ্যমে গ্রামীণ অর্থনীতিকে শক্তিশালী করছে।</td>
+                  <td>BRAC is strengthening the rural economy through microfinance and agricultural insurance.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5.3 Field Case Study & FGD -->
+        <div class="subtopic-box pt-4 border-t border-slate-200">
+          <h3 class="text-base sm:text-lg font-bold text-brand-800 border-l-4 border-brand-600 pl-3 mb-3">
+            ৫.৩ পরিস্থিতিভিত্তিক সমস্যা সমাধান (Field Case Study & FGD)
+          </h3>
+
+          <div class="space-y-3 text-xs sm:text-sm">
+            <div class="p-3.5 bg-amber-50/70 border border-amber-200 rounded-xl">
+              <p class="font-bold text-amber-950">কেস স্টাডি ১: কৃষকরা কৃষি বিমা করতে অনাগ্রহী হলে আপনি মাঠপর্যায়ে কী পদক্ষেপ নেবেন?</p>
+              <p class="text-slate-800 mt-1.5">
+                <strong>সমাধানের ধাপসমূহ:</strong><br>
+                ১. <strong>আস্থা অর্জন ও FGD আয়োজন:</strong> স্থানীয় গণ্যমান্য ব্যক্তি ও উপসহকারী কৃষি কর্মকর্তাকে সাথে নিয়ে কৃষকদের সাথে ফোকাস গ্রুপ ডিসকাশন (FGD) করে তাদের ভয় ও অবিশ্বাসের কারণ শোনা।<br>
+                ২. <strong>সহজ ভাষায় উপস্থাপন:</strong> বিমার জটিল নিয়মগুলো স্থানীয় ভাষায় উদাহরণ দিয়ে বোঝানো (যেমন—এক কাপ চায়ের খরচের সমান প্রিমিয়ামে কীভাবে পুরো ফসলের সুরক্ষা মেলে)।<br>
+                ৩. <strong>সফল দাবিদারের উদাহরণ (Peer Learning):</strong> পূর্বে যারা বিমা থেকে ক্ষতিপূরণ পেয়েছেন, তাদের অভিজ্ঞতা অন্য কৃষকদের সামনে তুলে ধরা।<br>
+                ৪. <strong>সমন্বিত সহায়তা:</strong> বীজ, সার ও প্রশিক্ষণ সুবিধার সাথে বিমাকে যুক্ত করে উপস্থাপন করা।
+              </p>
+            </div>
+
+            <div class="p-3.5 bg-brand-50/70 border border-brand-200 rounded-xl">
+              <p class="font-bold text-brand-950">কেস স্টাডি ২: আকস্মিক বন্যায় ফসল নষ্ট হলে দাবি নিষ্পত্তি (Claim Settlement) যাচাই কীভাবে করবেন?</p>
+              <p class="text-slate-800 mt-1.5">
+                <strong>কার্যপ্রণালী:</strong> (১) ক্ষতিগ্রস্ত কৃষকের নিবন্ধন নম্বর ও পলিসি যাচাই করা; (২) জিও-ট্যাগযুক্ত ছবি (Geo-tagged Photo) ও ভিডিও প্রমাণ সংগ্রহ করা; (৩) স্থানীয় কৃষি কর্মকর্তা (SAAO) ও ব্র্যাক শাখা ব্যবস্থাপকের সাথে যৌথভাবে মাঠ পরিদর্শন করে ক্ষতির হার নিরূপণ করা; (৪) আবহাওয়া স্টেশনের ডেটার সাথে মিলিয়ে দ্রুত দাবি নিষ্পত্তি ফর্ম প্রধান কার্যালয়ে পাঠানো এবং কৃষকের ব্যাংক/মোবাইল ব্যাংকিং অ্যাকাউন্টে অর্থ প্রাপ্তি নিশ্চিত করা।
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- =========================================================
+         CHAPTER 6: পূর্ণাঙ্গ মডেল টেস্ট (২০টি MCQ ও উত্তর)
+         ========================================================= -->
+    <article id="chapter-6" class="chapter-card searchable-chapter bg-white rounded-2xl shadow-sm border-2 border-amber-300 mb-6 overflow-hidden">
+      <div class="bg-amber-50 border-b border-amber-200 px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 cursor-pointer flex-1" onclick="toggleChapter('ch6-body', 'ch6-icon')">
+          <span class="w-9 h-9 rounded-xl bg-amber-500 text-brand-950 flex items-center justify-center font-extrabold text-base flex-shrink-0">৬</span>
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">অধ্যায় ৬: পূর্ণাঙ্গ মডেল টেস্ট (২০টি বাছাইকৃত MCQ)</h2>
+            <p class="text-xs text-amber-900">Self-Assessment Quiz • উত্তর দেখতে বাটনে ক্লিক করুন</p>
+          </div>
+        </div>
+        <div class="no-print flex items-center gap-2">
+          <button onclick="toggleAllQuizAnswers()" class="text-xs font-bold bg-amber-400 hover:bg-amber-300 text-brand-950 px-2.5 py-1.5 rounded-lg shadow-sm">
+            সব উত্তর দেখুন
+          </button>
+          <button onclick="toggleChapter('ch6-body', 'ch6-icon')" class="w-8 h-8 rounded-lg bg-white border border-amber-300 text-slate-800 flex items-center justify-center">
+            <i id="ch6-icon" class="fa-solid fa-chevron-up transition-transform"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="ch6-body" class="chapter-content p-4 sm:p-6">
+        <div id="quiz-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+          <!-- Populated cleanly via JS below so all 20 MCQs are interactive & printable -->
+        </div>
+      </div>
+    </article>
+
+    <!-- Footer Credit Card -->
+    <footer class="no-print bg-brand-900 text-white rounded-2xl p-5 text-center shadow-md">
+      <div class="flex items-center justify-center gap-2 mb-1.5">
+        <i class="fa-solid fa-seedling text-amber-400"></i>
+        <span class="font-bold text-lg">Agri Career Bangladesh</span>
+      </div>
+      <p class="text-xs sm:text-sm text-emerald-100 max-w-xl mx-auto">
+        কৃষি, পশুসম্পদ ও মৎস্য খাতের ক্যারিয়ার, নিয়োগ বিজ্ঞপ্তি এবং পরীক্ষার সেরা প্রস্তুতির জন্য সবসময় পাশে আছে <strong>Agri Career Bangladesh</strong>।
+      </p>
+      <div class="mt-4">
+        <button
+          onclick="downloadPDFWithWatermark()"
+          class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-brand-950 font-bold text-sm px-5 py-2.5 rounded-xl shadow transition cursor-pointer"
+        >
+          <i class="fa-solid fa-download"></i>
+          <span>সম্পূর্ণ সাজেশন PDF ডাউনলোড করুন (ওয়াটারমার্কসহ)</span>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       MOBILE FLOATING BOTTOM PDF BUTTON
+       ========================================================= -->
+  <div class="no-print sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2.5 flex items-center justify-between gap-2 shadow-lg">
+    <div class="text-xs text-slate-700 leading-tight">
+      <p class="font-bold text-brand-800">Agri Career Bangladesh</p>
+      <p class="text-[11px] text-slate-500">ওয়াটারমার্কসহ অফলাইন PDF</p>
+    </div>
+    <button
+      onclick="downloadPDFWithWatermark()"
+      class="inline-flex items-center gap-1.5 bg-brand-700 active:bg-brand-800 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow"
+    >
+      <i class="fa-solid fa-file-pdf text-amber-300"></i>
+      <span>PDF ডাউনলোড করুন</span>
+    </button>
+  </div>
+
+  <!-- Custom Non-Blocking Toast Message Box -->
+  <div id="toast-box" class="no-print fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-xl border border-slate-700">
+  </div>
+
+  <script>
+    // =========================================================
+    // 20 CURATED MODEL TEST QUESTIONS
+    // =========================================================
+    const quizData = [
+      {
+        q: "১. বাংলাদেশে খরিপ-১ মৌসুমের সময়কাল কোনটি?",
+        opts: ["ক) ১৬ অক্টোবর – ১৫ মার্চ", "খ) ১৬ মার্চ – ৩০ জুন", "গ) ১ জুলাই – ১৫ অক্টোবর", "ঘ) ১ জানুয়ারি – ৩০ এপ্রিল"],
+        ans: "খ) ১৬ মার্চ – ৩০ জুন"
+      },
+      {
+        q: "২. কোন পোকার আক্রমণে ধান ক্ষেতে 'হপার বার্ন' (Hopper Burn) দেখা যায়?",
+        opts: ["ক) মাজরা পোকা", "খ) পামরি পোকা", "গ) বাদামি গাছফড়িং (BPH)", "ঘ) গান্ধি পোকা"],
+        ans: "গ) বাদামি গাছফড়িং (BPH)"
+      },
+      {
+        q: "৩. ধানের ব্লাস্ট (Blast) রোগ কোন জীবাণুর কারণে হয়?",
+        opts: ["ক) ভাইরাস", "খ) ব্যাকটেরিয়া", "গ) ছত্রাক", "ঘ) নেমাটোড"],
+        ans: "গ) ছত্রাক"
+      },
+      {
+        q: "৪. গবাদিপশুর কোন রোগে আক্রান্ত ফোলা মাংসপেশিতে চাপ দিলে 'কড়কড় শব্দ' হয়?",
+        opts: ["ক) ক্ষুরারোগ", "খ) তড়কা", "গ) বাদলা (Black Quarter)", "ঘ) ওলান পাকা"],
+        ans: "গ) বাদলা (Black Quarter)"
+      },
+      {
+        q: "৫. কোন রোগে আক্রান্ত হয়ে পশু মারা গেলে মৃতদেহ কাটাকাটি বা পোস্টমর্টেম করা সম্পূর্ণ নিষিদ্ধ?",
+        opts: ["ক) তড়কা (Anthrax)", "খ) ক্ষুরারোগ", "গ) রানীক্ষেত", "ঘ) বাদলা"],
+        ans: "ক) তড়কা (Anthrax)"
+      },
+      {
+        q: "৬. বাচ্চা মুরগির জীবনের প্রথম ৩–৪ সপ্তাহ কৃত্রিম তাপ দেওয়ার ব্যবস্থাকে কী বলে?",
+        opts: ["ক) লিটার", "খ) ব্রুডিং (Brooding)", "গ) বায়ো-সিকিউরিটি", "ঘ) ভ্যাকসিনেশন"],
+        ans: "খ) ব্রুডিং (Brooding)"
+      },
+      {
+        q: "৭. আদর্শ মাছ চাষের পুকুরে পানির pH মাত্রা কত থাকা উত্তম?",
+        opts: ["ক) ৪.০ – ৫.৫", "খ) ৬.৫ – ৮.৫", "গ) ৯.৫ – ১১.০", "ঘ) ৩.০ – ৪.৫"],
+        ans: "খ) ৬.৫ – ৮.৫"
+      },
+      {
+        q: "৮. পুকুরে মাছের সুস্থতার জন্য দ্রবীভূত অক্সিজেনের (DO) পরিমাণ কমপক্ষে কত থাকা জরুরি?",
+        opts: ["ক) ১.৫ ppm", "খ) ২.৫ ppm", "গ) ৫.০ ppm বা তার বেশি", "ঘ) ০.৫ ppm"],
+        ans: "গ) ৫.০ ppm বা তার বেশি"
+      },
+      {
+        q: "৯. WIBI-এর পূর্ণরূপ কী?",
+        opts: ["ক) World Insurance Bank Index", "খ) Weather Index-Based Insurance", "গ) Water Irrigation Based Insurance", "ঘ) Welfare Insurance for Business"],
+        ans: "খ) Weather Index-Based Insurance"
+      },
+      {
+        q: "১০. বিমা সুরক্ষা পাওয়ার বিনিময়ে কৃষক বিমা কোম্পানিকে যে অর্থ প্রদান করেন তাকে কী বলে?",
+        opts: ["ক) ইনডেমনিটি", "খ) ডিডাক্টিবল", "গ) প্রিমিয়াম (Premium)", "ঘ) বোনাস"],
+        ans: "গ) প্রিমিয়াম (Premium)"
+      },
+      {
+        q: "১১. পশুসম্পদ বিমায় গবাদিপশু শনাক্তকরণের জন্য নিচের কোনটি ব্যবহৃত হয়?",
+        opts: ["ক) ইয়ার ট্যাগ (Ear Tag)", "খ) ফুট-বাথ", "গ) সেকি ডিস্ক", "ঘ) পার্চিং"],
+        ans: "ক) ইয়ার ট্যাগ (Ear Tag)"
+      },
+      {
+        q: "১২. বাংলাদেশে ক্ষুদ্রঋণ প্রতিষ্ঠানসমূহ নিয়ন্ত্রণকারী কর্তৃপক্ষের নাম কী?",
+        opts: ["ক) IDRA", "খ) MRA", "গ) BSEC", "ঘ) PKSF"],
+        ans: "খ) MRA (Microcredit Regulatory Authority)"
+      },
+      {
+        q: "১৩. ব্র্যাক (BRAC) কত সালে প্রতিষ্ঠিত হয়?",
+        opts: ["ক) ১৯৭১ সালে", "খ) ১৯৭২ সালে", "গ) ১৯৭৫ সালে", "ঘ) ১৯৮০ সালে"],
+        ans: "খ) ১৯৭২ সালে (স্যার ফজলে হাসান আবেদ কর্তৃক)"
+      },
+      {
+        q: "১৪. PSEA-এর পূর্ণরূপ কী?",
+        opts: ["ক) Protection from Sexual Exploitation and Abuse", "খ) Public Sector Economic Association", "গ) Primary Support for Environmental Action", "ঘ) Program for Sustainable Enterprise"],
+        ans: "ক) Protection from Sexual Exploitation and Abuse"
+      },
+      {
+        q: "১৫. ৫০,০০০ টাকা বিমাকৃত অঙ্কের ওপর ৪% হারে প্রিমিয়াম কত টাকা হবে?",
+        opts: ["ক) ১,৫০০ টাকা", "খ) ২,০০০ টাকা", "গ) ২,৫০০ টাকা", "ঘ) ৪,০০০ টাকা"],
+        ans: "খ) ২,০০০ টাকা"
+      },
+      {
+        q: "১৬. মাঠপর্যায়ে কৃষকদের মতামত ও ঝুঁকি জানতে দলগত আলোচনাকে কী বলে?",
+        opts: ["ক) IPM", "খ) FGD (Focus Group Discussion)", "গ) WIBI", "ঘ) MRA"],
+        ans: "খ) FGD (Focus Group Discussion)"
+      },
+      {
+        q: "১৭. বাংলাদেশের কোন অঞ্চল খরার জন্য সবচেয়ে বেশি ঝুঁকিপূর্ণ?",
+        opts: ["ক) হাওর অঞ্চল", "খ) উপকূলীয় অঞ্চল", "গ) বরেন্দ্র অঞ্চল", "ঘ) পার্বত্য অঞ্চল"],
+        ans: "গ) বরেন্দ্র অঞ্চল"
+      },
+      {
+        q: "১৮. ধানের মাজরা পোকার আক্রমণে শীষ সাদা হয়ে চিটা হয়ে যাওয়াকে কী বলে?",
+        opts: ["ক) হপার বার্ন", "খ) হোয়াইট হেড (White Head)", "গ) লিফ কার্ল", "ঘ) ড্যাম্পিং অফ"],
+        ans: "খ) হোয়াইট হেড (White Head)"
+      },
+      {
+        q: "১৯. গবাদিপশুর তড়কা বা অ্যানথ্রাক্স রোগের জীবাণু কোন ধরনের?",
+        opts: ["ক) ভাইরাস", "খ) ব্যাকটেরিয়া", "গ) ছত্রাক", "ঘ) প্রোটোজোয়া"],
+        ans: "খ) ব্যাকটেরিয়া"
+      },
+      {
+        q: "২০. ফসল উৎপাদনে পরিবেশবান্ধব সমন্বিত বালাই ব্যবস্থাপনাকে সংক্ষেপে কী বলে?",
+        opts: ["ক) IDP", "খ) IPM (Integrated Pest Management)", "গ) CCP", "ঘ) DLS"],
+        ans: "খ) IPM (Integrated Pest Management)"
+      }
+    ];
+
+    // Render Quiz Cards
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = quizData.map((item, idx) => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between">
+          <div>
+            <p class="font-bold text-slate-900 mb-2">${item.q}</p>
+            <ul class="space-y-1 text-slate-700 mb-3">
+              ${item.opts.map(opt => `<li>${opt}</li>`).join('')}
+            </ul>
+          </div>
+          <div>
+            <button
+              onclick="toggleSingleAnswer(${idx})"
+              class="no-print text-xs font-semibold text-brand-700 hover:text-brand-900 bg-brand-100/80 px-2.5 py-1 rounded-lg transition"
+            >
+              <i class="fa-solid fa-eye mr-1"></i>সঠিক উত্তর দেখুন
+            </button>
+            <div id="mcq-ans-${idx}" class="mcq-answer-box hidden mt-2 px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 font-bold text-xs">
+              সঠিক উত্তর: ${item.ans}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleSingleAnswer(idx) {
+      const el = document.getElementById(`mcq-ans-${idx}`);
+      el.classList.toggle('hidden');
+    }
+
+    let allAnswersShown = false;
+    function toggleAllQuizAnswers() {
+      allAnswersShown = !allAnswersShown;
+      quizData.forEach((_, idx) => {
+        const el = document.getElementById(`mcq-ans-${idx}`);
+        if (allAnswersShown) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    }
+
+    // =========================================================
+    // ACCORDION & EXPAND/COLLAPSE CONTROLS
+    // =========================================================
+    function toggleChapter(bodyId, iconId) {
+      const body = document.getElementById(bodyId);
+      const icon = document.getElementById(iconId);
+      body.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    let allExpanded = true;
+    function toggleAllChapters() {
+      allExpanded = !allExpanded;
+      const bodies = document.querySelectorAll('.chapter-content');
+      const icons = document.querySelectorAll('[id$="-icon"]');
+      const btn = document.getElementById('toggle-all-btn');
+
+      bodies.forEach(b => {
+        if (allExpanded) b.classList.remove('hidden');
+        else b.classList.add('hidden');
+      });
+
+      icons.forEach(ic => {
+        if (allExpanded) ic.classList.remove('rotate-180');
+        else ic.classList.add('rotate-180');
+      });
+
+      btn.textContent = allExpanded ? 'সব বন্ধ করুন' : 'সব খুলুন';
+    }
+
+    // =========================================================
+    // SEARCH / FILTER TOPICS
+    // =========================================================
+    function filterTopics() {
+      const query = document.getElementById('topic-search').value.trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-search');
+      const chapters = document.querySelectorAll('.searchable-chapter');
+
+      if (query.length > 0) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
+
+      chapters.forEach(ch => {
+        const text = ch.innerText.toLowerCase();
+        const body = ch.querySelector('.chapter-content');
+        if (text.includes(query)) {
+          ch.style.display = '';
+          if (query.length > 0 && body) body.classList.remove('hidden');
+        } else {
+          ch.style.display = 'none';
+        }
+      });
+    }
+
+    function clearSearch() {
+      document.getElementById('topic-search').value = '';
+      filterTopics();
+    }
+
+    // =========================================================
+    // STUDY PROGRESS TRACKER (LOCALSTORAGE)
+    // =========================================================
+    function updateProgress() {
+      const checks = document.querySelectorAll('.chapter-check');
+      let completed = 0;
+      const state = {};
+
+      checks.forEach(chk => {
+        state[chk.dataset.chapter] = chk.checked;
+        if (chk.checked) completed++;
+      });
+
+      const pct = Math.round((completed / checks.length) * 100);
+      const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      const bnPct = pct.toString().replace(/\d/g, d => bnDigits[d]) + '%';
+
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-text').textContent = bnPct;
+
+      try {
+        localStorage.setItem('acb_brac_progress', JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadProgress() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('acb_brac_progress') || '{}');
+        document.querySelectorAll('.chapter-check').forEach(chk => {
+          if (saved[chk.dataset.chapter]) chk.checked = true;
+        });
+        updateProgress();
+      } catch (e) {}
+    }
+
+    // =========================================================
+    // PDF EXPORT WITH WATERMARK TRIGGER
+    // =========================================================
+    function showToast(msg) {
+      const toast = document.getElementById('toast-box');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4000);
+    }
+
+    function downloadPDFWithWatermark() {
+      // Ensure all chapters are expanded before printing to PDF
+      document.querySelectorAll('.chapter-content').forEach(b => b.classList.remove('hidden'));
+      showToast('Agri Career Bangladesh ওয়াটারমার্কসহ PDF তৈরি হচ্ছে... Save as PDF নির্বাচন করুন।');
+      setTimeout(() => {
+        window.print();
+      }, 300);
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuiz();
+      loadProgress();
+    });
+  </script>
+</body>
+</html>
