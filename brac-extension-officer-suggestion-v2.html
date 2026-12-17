@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BRAC Extension Officer Suggestion | Agri Career Bangladesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- html2pdf.js for direct PDF download without print preview -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    :root {
+      --primary: #ec008c;      /* BRAC inspired magenta accent */
+      --agri: #0f766e;         /* Deep agricultural teal-green */
+      --agri-light: #e6f4f1;
+      --agri-dark: #0a524c;
+      --tech: #1d4ed8;         /* Technical Skill MCQ accent */
+      --tech-light: #eff6ff;
+      --bg: #f3f6f8;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark-mode {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --agri-light: #134e4a;
+      --tech-light: #1e3a5f;
+      --shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 78px;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    /* Sticky Top Mobile Header (Clean & Compact) */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(135deg, var(--agri-dark), var(--agri));
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    .top-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand-text .sub-line {
+      font-size: 11.5px;
+      opacity: 0.95;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Compact Title Header Strip (Inside PDF too) */
+    .pdf-title-header {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--agri);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .pdf-title-header h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--agri);
+      line-height: 1.3;
+    }
+
+    body.dark-mode .pdf-title-header h2 {
+      color: #5eead4;
+    }
+
+    .pdf-title-header .org-sub {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .pdf-title-header .single-line {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 3px;
+    }
+
+    /* Search & Quick Action Bar */
+    .quick-bar {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-wrap {
+      flex: 1;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 12px 9px 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--agri);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .btn-pdf-compact {
+      background: linear-gradient(135deg, var(--primary), #d946ef);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 10px rgba(236, 0, 140, 0.22);
+    }
+
+    .btn-pdf-compact:active {
+      transform: scale(0.96);
+    }
+
+    .btn-pdf-compact:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    /* Section Headings */
+    .section-header {
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--agri);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .section-title.tech-title {
+      color: var(--tech);
+    }
+
+    body.dark-mode .section-title {
+      color: #5eead4;
+    }
+
+    body.dark-mode .section-title.tech-title {
+      color: #93c5fd;
+    }
+
+    .badge-count {
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-count.tech-badge {
+      background: var(--tech);
+    }
+
+    /* Written Q&A Cards */
+    .qa-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-bottom: 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .q-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--agri);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .ans-body {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .ans-body ul, .ans-body ol {
+      padding-left: 19px;
+      margin-top: 5px;
+      margin-bottom: 5px;
+    }
+
+    .ans-body li {
+      margin-bottom: 3px;
+    }
+
+    .math-box {
+      background: rgba(15, 118, 110, 0.06);
+      border: 1px solid rgba(15, 118, 110, 0.2);
+      border-radius: 9px;
+      padding: 9px 11px;
+      margin: 7px 0;
+      font-size: 13.5px;
+    }
+
+    .result-highlight {
+      display: inline-block;
+      background: var(--agri);
+      color: #fff;
+      padding: 1px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 7px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--agri);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(148, 163, 184, 0.08);
+    }
+
+    /* MCQ Toolbar */
+    .mcq-toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      box-shadow: var(--shadow);
+    }
+
+    .score-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--agri);
+    }
+
+    .score-pill.tech-score {
+      color: var(--tech);
+    }
+
+    body.dark-mode .score-pill {
+      color: #5eead4;
+    }
+
+    body.dark-mode .score-pill.tech-score {
+      color: #93c5fd;
+    }
+
+    .toolbar-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .mini-btn.active {
+      background: var(--agri);
+      color: #fff;
+      border-color: var(--agri);
+    }
+
+    .mini-btn.tech-active {
+      background: var(--tech);
+      color: #fff;
+      border-color: var(--tech);
+    }
+
+    .mcq-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 9px;
+      box-shadow: var(--shadow);
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .mcq-card.tech-card {
+      border-left: 3.5px solid var(--tech);
+    }
+
+    .mcq-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--agri);
+    }
+
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .mcq-answer-line {
+      margin-top: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--success);
+      display: none;
+    }
+
+    .show-all-answers .mcq-answer-line {
+      display: block;
+    }
+
+    /* Footer with Greeting & Social Links */
+    .footer-card {
+      margin-top: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 14px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .footer-greeting {
+      background: var(--agri-light);
+      border-left: 4px solid var(--agri);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 13px;
+      text-align: left;
+      margin-bottom: 12px;
+    }
+
+    .footer-greeting strong {
+      color: var(--agri-dark);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    body.dark-mode .footer-greeting strong {
+      color: #5eead4;
+    }
+
+    .social-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .social-btn {
+      text-decoration: none;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #fff;
+    }
+
+    .btn-fb { background: #1877f2; }
+    .btn-wa { background: #16a34a; }
+
+    /* Bottom Fixed Mobile Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 7px 4px;
+      z-index: 100;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-item {
+      flex: 1;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+    }
+
+    .nav-item.active, .nav-item:hover {
+      color: var(--agri);
+    }
+
+    body.dark-mode .nav-item.active {
+      color: #5eead4;
+    }
+
+    .nav-item span.ico {
+      font-size: 17px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .toast.show { opacity: 1; }
+
+    /* PDF Export Mode */
+    .pdf-mode {
+      background: #ffffff !important;
+      color: #1e293b !important;
+      padding-bottom: 10px !important;
+    }
+
+    .pdf-mode .no-pdf { display: none !important; }
+    .pdf-mode .mcq-answer-line { display: block !important; }
+    .pdf-mode .qa-card, .pdf-mode .mcq-card, .pdf-mode .pdf-title-header {
+      box-shadow: none !important;
+      border: 1px solid #cbd5e1 !important;
+    }
+
+    @media (min-width: 520px) {
+      .options-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Compact Sticky Top Bar -->
+  <header class="top-bar no-pdf">
+    <div class="top-brand">
+      <div class="brand-badge">🌾</div>
+      <div class="brand-text">
+        <h1>Agri Career Bangladesh</h1>
+        <div class="sub-line">Brac Extension Officer Suggestion</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" title="ডার্ক/লাইট মোড">🌙</button>
+      <button class="icon-btn" onclick="downloadDirectPDF()" title="PDF ডাউনলোড করুন">📥</button>
+    </div>
+  </header>
+
+  <div class="toast" id="toast">PDF তৈরি হচ্ছে, সরাসরি ডাউনলোড হবে...</div>
+
+  <!-- Main Content (Opens Directly to Questions) -->
+  <main class="app-shell" id="pdf-content">
+
+    <!-- Minimal Title Header with Requested Single Line -->
+    <section class="pdf-title-header" id="written">
+      <h2>Agri Career Bangladesh</h2>
+      <div class="org-sub">Brac Extension Officer Suggestion</div>
+      <div class="single-line">Brac ICCP PO Question Solve — Special Suggestions</div>
+    </section>
+
+    <!-- Compact Search & Direct PDF Button (Hidden in PDF) -->
+    <div class="quick-bar no-pdf">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="প্রশ্ন বা বিষয় খুঁজুন..." />
+      </div>
+      <button class="btn-pdf-compact" id="pdfBtn" onclick="downloadDirectPDF()">
+        <span>📥</span> <span>PDF ডাউনলোড</span>
+      </button>
+    </div>
+
+    <!-- Section 1: 10 Written Questions & Solutions (Directly Visible) -->
+    <div class="section-header">
+      <div class="section-title">📝 লিখিত প্রশ্ন ও সমাধান</div>
+      <span class="badge-count">১০টি প্রশ্ন</span>
+    </div>
+
+    <div id="qa-container">
+
+      <!-- Q1 -->
+      <article class="qa-card searchable">
+        <div class="q-header">
+          <div class="q-num">১</div>
+          <div class="q-text">A, B ও C তিনটি গ্রুপের A গ্রুপ উৎপাদন করে ১৫০০ লিটার দুধ, B গ্রুপ করে ১২০০ লিটার দুধ এবং C গ্রুপ করে ১০০০ লিটার দুধ। A, B ও C গ্রুপের দুধের দর যথাক্রমে ৬৫, ৫৫ ও ৬০ টাকা হলে মোট উৎপাদিত দুধের পরিমাণ ও মূল্য কত?</div>
+        </div>
+        <div class="ans-body">
+          <div class="math-box">
+            <b>মোট উৎপাদিত দুধের পরিমাণ:</b> ১৫০০ + ১২০০ + ১০০০ = <span class="result-highlight">৩,৭০০ লিটার</span>
+          </div>
+          <div class="math-box">
+            <b>গ্রুপভিত্তিক দুধের মূল্য:</b>
+            <ul>
+              <li><b>A গ্রুপ:</b> ১৫০০ × ৬৫ = ৯৭,৫০০ টাকা</li>
+              <li><b>B গ্রুপ:</b> ১২০০ × ৫৫ = ৬৬,০০০ টাকা</li>
+              <li><b>C গ্রুপ:</b> ১০০০ × ৬০ = ৬০,০০০ টাকা</li>
+            </ul>
+            <b>মোট দুধের মূল্য:</b> ৯৭,৫০০ + ৬৬,০০০ + ৬০,০০০ = <span class="result-highlight">২,২৩,৫০০ টাকা</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Q2 -->
+      <article class="qa-card searchable">
+        <div class="q-header">
+          <div class="q-num">২</div>
+          <div class="q-text">A, B, C যথাক্রমে ২০%, ১৫%, ১০% দুধ পরিবারের জন্য বরাদ্দ রাখলে, প্রত্যেক গ্রুপের বিক্রির জন্য অংশের মূল্য কত?</div>
+        </div>
+        <div class="ans-body">
+          <div class="math-box">
+            <ul>
+              <li><b>A গ্রুপ (৮০% বিক্রি):</b> ১৫০০ × ৮০% = ১,২০০ লিটার → মূল্য = ১,২০০ × ৬৫ = <b>৭৮,০০০ টাকা</b></li>
+              <li><b>B গ্রুপ (৮৫% বিক্রি):</b> ১২০০ × ৮৫% = ১,০২০ লিটার → মূল্য = ১,০২০ × ৫৫ = <b>৫৬,১০০ টাকা</b></li>
+              <li><b>C গ্রুপ (৯০% বিক্রি):</b> ১০০০ × ৯০% = ৯০০ লিটার → মূল্য = ৯০০ × ৬০ = <b>৫৪,০০০ টাকা</b></li>
+            </ul>
+          </div>
+          <p><b>সর্বমোট বিক্রির দুধ:</b> ৩,১২০ লিটার | <b>সর্বমোট বিক্রয় মূল্য:</b> <span class="result-highlight">১,৮৮,১০০ টাকা</span></p>
+        </div>
+      </article>
+
+      <!-- Q3 -->
+      <article class="qa-card searchable">
+        <div class="q-header">
+          <div class="q-num">৩</div>
+          <div class="q-text">আইপিএম (IPM) কাকে বলে এবং এর গুরুত্ব লেখো।</div>
+        </div>
+        <div class="ans-body">
+          <p><b>আইপিএম (Integrated Pest Management):</b> পরিবেশের ভারসাম্য বজায় রেখে, মানুষের স্বাস্থ্য ও প্রকৃতির ক্ষতি না করে একাধিক দমন পদ্ধতির (জৈবিক, যান্ত্রিক, চাষাবাদজনিত, রাসায়নিক) সমন্বিত ব্যবহারের মাধ্যমে ফসলের ক্ষতিকর পোকামাকড় ও রোগবালাইকে অর্থনৈতিক ক্ষতির দ্বারপ্রান্তের (ETL) নিচে রাখার পদ্ধতিকে আইপিএম বলে।</p>
+          <ul>
+            <li><b>পরিবেশ সুরক্ষা:</b> মাটি, পানি ও বায়ু দূষণ কমায় এবং উপকারী পোকা রক্ষা করে।</li>
+            <li><b>জনস্বাস্থ্য নিরাপত্তা:</b> বিষমুক্ত ও নিরাপদ খাদ্য উৎপাদন নিশ্চিত করে।</li>
+            <li><b>খরচ হ্রাস:</b> অপ্রয়োজনীয় কীটনাশকের খরচ কমিয়ে কৃষকের লাভ বাড়ায়।</li>
+            <li><b>প্রতিরোধ ক্ষমতা রোধ:</b> পোকামাকড়ের কীটনাশক প্রতিরোধী ক্ষমতা তৈরি হতে দেয় না।</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Q4 -->
+      <article class="qa-card searchable">
+        <div class="q-header">
+          <div class="q-num">৪</div>
+          <div class="q-text">দানা ফসল ও উদ্যান ফসল বলতে কী বোঝায়? উদাহরণসহ লেখো।</div>
+        </div>
+        <div class="ans-body">
+          <p><b>দানা ফসল (Grain Crops):</b> যেসব ফসল প্রধানত মানুষের প্রধান খাদ্য ও পশুখাদ্যের জন্য বড় মাঠে চাষ করা হয় এবং যাদের বীজ বা দানা খাদ্য হিসেবে ব্যবহৃত হয়, তাদের দানা ফসল বলে। <b>উদাহরণ:</b> ধান, গম, ভুট্টা, যব।</p>
+          <p style="margin-top:6px;"><b>উদ্যান ফসল (Horticultural Crops):</b> বসতবাড়ির আঙিনায়, বাগানে বা উঁচু জমিতে নিবিড় পরিচর্যার মাধ্যমে চাষকৃত ফল, শাকসবজি, ফুল ও মসলা জাতীয় ফসলকে উদ্যান ফসল বলে। <b>উদাহরণ:</b> আম, কাঁঠাল, আলু, টমেটো, বেগুন, আদা, হলুদ।</p>
+        </div>
+      </article>
+
+      <!-- Q5 -->
+      <article class="qa-card searchable">
+        <div class="q-header">
+          <div class="q-num">৫</div>
+          <div class="q-text">ম্যাক্রো ও মাইক্রো পুষ্টি উপাদানের তিনটি করে নাম লেখো।</div>
+        </div>
+        <div class="ans-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ম্যাক্রো পুষ্টি উপাদান</th>
+                  <th>মাইক্রো পুষ্টি উপাদান</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>১. নাইট্রোজেন (N)</td><td>১. জিংক বা দস্তা (Zn)</td></tr>
+                <tr><td>২. ফসফরাস (P)</td><td>২. বোরন (B)</td></tr>
+                <tr><td>৩. পটাশিয়াম (K)</td><td>৩. লৌহ বা আয়রন (Fe)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- Q6 -->
+      <article class="qa-card searchable">
+        <div class="q-header">
+          <div class="q-num">৬</div>
+          <div class="q-text">মুরগির ২টি রোগের নাম লেখো।</div>
+        </div>
+        <div class="ans-body">
+          <ol>
+            <li><b>রাণীক্ষেত রোগ (Newcastle Disease)</b> — ভাইরাসজনিত।</li>
+            <li><b>গামবোরো রোগ (Gumboro / IBD)</b> — ভাইরাসজনিত।</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- Q7 -->
+      <article class="qa-card searchable">
+        <div class="q-header">
+          <div class="q-num">৭</div>
+          <div class="q-text">হাঁস, মুরগি, গরু ও ছাগলের ২টি করে জাতের নাম লেখো।</div>
+        </div>
+        <div class="ans-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>প্রাণী</th>
+                  <th>২টি জনপ্রিয় জাতের নাম</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><b>হাঁস</b></td><td>খাকি ক্যাম্পবেল, জিন্ডিং</td></tr>
+                <tr><td><b>মুরগি</b></td><td>সোনালী, ফাওমি (বা আরআইআর, ব্রয়লার)</td></tr>
+                <tr><td><b>গরু</b></td><td>হলস্টেইন ফ্রিজিয়ান, শাহীওয়াল (দেশীয়: রেড চিটাগাং)</td></tr>
+                <tr><td><b>ছাগল</b></td><td>ব্ল্যাক বেঙ্গল, যমুনাপাড়ি</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- Q8 -->
+      <article class="qa-card searchable">
+        <div class="q-header">
+          <div class="q-num">৮</div>
+          <div class="q-text">জলবায়ু স্মার্ট কৃষি (Climate Smart Agriculture) কী? উদাহরণসহ লেখো।</div>
+        </div>
+        <div class="ans-body">
+          <p><b>জলবায়ু স্মার্ট কৃষি (CSA):</b> পরিবর্তিত জলবায়ুর (বন্যা, খরা, লবণাক্ততা) সাথে খাপ খাইয়ে কৃষি উৎপাদনশীলতা বৃদ্ধি এবং গ্রিনহাউস গ্যাস নিঃসরণ কমিয়ে টেকসই খাদ্য নিরাপত্তা নিশ্চিত করার সমন্বিত কৃষি ব্যবস্থাকে জলবায়ু স্মার্ট কৃষি বলে।</p>
+          <ul>
+            <li><b>সহিষ্ণু জাতের চাষ:</b> ব্রি ধান-৪৭/৬৭ (লবণাক্ততা), ব্রি ধান-৫১/৫২ (বন্যা), ব্রি ধান-৫৬/৬৬ (খরা)।</li>
+            <li><b>সমন্বিত চাষ:</b> ভাসমান সবজি চাষ (ধাপ পদ্ধতি), সর্জন পদ্ধতি, ও ধানের জমিতে মাছ চাষ।</li>
+            <li><b>সাশ্রয়ী সেচ:</b> AWD (Alternate Wetting and Drying) ও ড্রিপ ইরিগেশন।</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Q9 -->
+      <article class="qa-card searchable">
+        <div class="q-header">
+          <div class="q-num">৯</div>
+          <div class="q-text">মৎস্য চাষ কাকে বলে? মাছের প্রাকৃতিক খাবারের নাম কী? তিনটি কার্প জাতীয় মাছের নাম লেখো।</div>
+        </div>
+        <div class="ans-body">
+          <p><b>মৎস্য চাষ:</b> বৈজ্ঞানিক পদ্ধতিতে পুকুর বা বদ্ধ জলাশয়ে মাছের পোনা মজুদ, পরিচর্যা, খাদ্য প্রয়োগ ও রোগ দমনের মাধ্যমে অর্থনৈতিক লাভের উদ্দেশ্যে মাছ উৎপাদন করাকে মৎস্য চাষ বলে।</p>
+          <p style="margin-top:5px;"><b>মাছের প্রাকৃতিক খাবার:</b> ফাইটোপ্ল্যাংকটন (উদ্ভিদকণা), জুপ্ল্যাংকটন (প্রাণীকণা) ও বেনথোস।</p>
+          <p style="margin-top:5px;"><b>তিনটি কার্প জাতীয় মাছ:</b> রুই, কাতলা ও মৃগেল।</p>
+        </div>
+      </article>
+
+      <!-- Q10 -->
+      <article class="qa-card searchable">
+        <div class="q-header">
+          <div class="q-num">১০</div>
+          <div class="q-text">মাছ ও চিংড়ির মধ্যে পার্থক্য লেখো।</div>
+        </div>
+        <div class="ans-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>বৈশিষ্ট্য</th>
+                  <th>মাছ (Fish)</th>
+                  <th>চিংড়ি (Shrimp/Prawn)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><b>মেরুদণ্ড</b></td><td>মেরুদণ্ডী প্রাণী</td><td>অমেরুদণ্ডী প্রাণী (Arthropoda)</td></tr>
+                <tr><td><b>পাখনা</b></td><td>চলাচলের জন্য পাখনা থাকে</td><td>পাখনা নেই, সন্ধিযুক্ত পা থাকে</td></tr>
+                <tr><td><b>দেহাবরণ</b></td><td>আঁশ বা মসৃণ ত্বক দ্বারা আবৃত</td><td>শক্ত খোলস (কাইটিনযুক্ত) দ্বারা আবৃত</td></tr>
+                <tr><td><b>রক্তের রং</b></td><td>লাল (হিমোগ্লোবিন)</td><td>হালকা নীলচে/বর্ণহীন (হিমোসায়ানিন)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Section 2: 20 General Subject MCQs -->
+    <div class="section-header" id="mcq">
+      <div class="section-title">🎯 গুরুত্বপূর্ণ ২০টি MCQ</div>
+      <span class="badge-count">বিষয়ভিত্তিক</span>
+    </div>
+
+    <div class="mcq-toolbar no-pdf">
+      <div class="score-pill" id="scoreBoard1">স্কোর: 0 / 20</div>
+      <div class="toolbar-btns">
+        <button class="mini-btn" id="toggleAnsBtn1" onclick="toggleAnswers(1)">সব উত্তর দেখুন</button>
+        <button class="mini-btn" onclick="resetQuiz(1)">রিসেট</button>
+      </div>
+    </div>
+
+    <div id="mcq-container-1"></div>
+
+    <!-- Section 3: 20 Technical Skill MCQs (Field-Level Situations) -->
+    <div class="section-header" id="tech-mcq">
+      <div class="section-title tech-title">🛠️ ২০টি টেকনিক্যাল স্কিল MCQ</div>
+      <span class="badge-count tech-badge">মাঠপর্যায়ের পরিস্থিতি</span>
+    </div>
+
+    <div class="mcq-toolbar no-pdf">
+      <div class="score-pill tech-score" id="scoreBoard2">স্কোর: 0 / 20</div>
+      <div class="toolbar-btns">
+        <button class="mini-btn" id="toggleAnsBtn2" onclick="toggleAnswers(2)">সব উত্তর দেখুন</button>
+        <button class="mini-btn" onclick="resetQuiz(2)">রিসেট</button>
+      </div>
+    </div>
+
+    <div id="mcq-container-2"></div>
+
+    <!-- Footer with Greeting & Social Links -->
+    <footer class="footer-card" id="contact">
+      <div class="footer-greeting">
+        <strong>🌱 Agri Career Bangladesh এর পক্ষ থেকে শুভেচ্ছা ও শুভকামনা!</strong>
+        আসন্ন ব্র্যাক মাইক্রোফাইনেন্স কর্মসূচির এক্সটেনশন অফিসার পদের পরীক্ষার জন্য আপনাদের প্রতি রইল আন্তরিক শুভেচ্ছা। নিয়মিত চাকরির আপডেট ও প্রস্তুতির জন্য আমাদের সাথে যুক্ত থাকুন।
+      </div>
+      <h3 style="font-size:15px; color:var(--agri);">Agri Career Bangladesh</h3>
+      <div class="social-row">
+        <a class="social-btn btn-fb" href="https://www.facebook.com/share/19ihBRwL7w/" target="_blank" rel="noopener">
+          <span>📘</span> Facebook Page
+        </a>
+        <a class="social-btn btn-wa" href="https://chat.whatsapp.com/FR4cosLEgee3eTD5QbRYf3?s=cl&p=a&iam=2" target="_blank" rel="noopener">
+          <span>💬</span> WhatsApp Group
+        </a>
+      </div>
+      <p style="margin-top:10px; font-size:11px; color:var(--muted);">© 2026 Agri Career Bangladesh</p>
+    </footer>
+
+  </main>
+
+  <!-- Fixed Bottom Mobile Navigation -->
+  <nav class="bottom-nav no-pdf">
+    <a href="#written" class="nav-item active" onclick="setActiveNav(this)">
+      <span class="ico">📝</span>
+      <span>লিখিত</span>
+    </a>
+    <a href="#mcq" class="nav-item" onclick="setActiveNav(this)">
+      <span class="ico">🎯</span>
+      <span>MCQ</span>
+    </a>
+    <a href="#tech-mcq" class="nav-item" onclick="setActiveNav(this)">
+      <span class="ico">🛠️</span>
+      <span>টেকনিক্যাল</span>
+    </a>
+    <button class="nav-item" onclick="downloadDirectPDF()">
+      <span class="ico">📥</span>
+      <span>PDF</span>
+    </button>
+    <a href="#contact" class="nav-item" onclick="setActiveNav(this)">
+      <span class="ico">🌐</span>
+      <span>যুক্ত হোন</span>
+    </a>
+  </nav>
+
+  <script>
+    // Part 1: 20 Subject-Related MCQs
+    const mcqs1 = [
+      { q: "১. IPM এর পূর্ণরূপ কী?", opts: ["Integrated Plant Management", "Integrated Pest Management", "International Pest Method", "Internal Plant Method"], ans: 1 },
+      { q: "২. উদ্ভিদের মুখ্য বা ম্যাক্রো পুষ্টি উপাদান মোট কয়টি?", opts: ["৭টি", "৮টি", "৯টি", "১০টি"], ans: 2 },
+      { q: "৩. নিচের কোনটি উদ্ভিদের মাইক্রো বা গৌণ পুষ্টি উপাদান?", opts: ["নাইট্রোজেন", "ফসফরাস", "পটাশিয়াম", "বোরন"], ans: 3 },
+      { q: "৪. নিচের কোনটি দানা জাতীয় ফসল (Grain Crop)?", opts: ["আলু", "ভুট্টা", "টমেটো", "সরিষা"], ans: 1 },
+      { q: "৫. মুরগির রাণীক্ষেত রোগ কীসের মাধ্যমে ছড়ায়?", opts: ["ভাইরাস", "ব্যাকটেরিয়া", "ছত্রাক", "পরজীবী"], ans: 0 },
+      { q: "৬. ব্ল্যাক বেঙ্গল কোন প্রাণীর বিশ্বখ্যাত জাত?", opts: ["গরু", "ভেড়া", "ছাগল", "হাঁস"], ans: 2 },
+      { q: "৭. ‘খাকি ক্যাম্পবেল’ কোনটির উন্নত জাত?", opts: ["মুরগি", "হাঁস", "কবুতর", "কোয়েল"], ans: 1 },
+      { q: "৮. বাংলাদেশের কোন জাতের গরু অধিক দুধ উৎপাদনের জন্য পরিচিত?", opts: ["ব্ল্যাক বেঙ্গল", "হলস্টেইন ফ্রিজিয়ান", "সোনালী", "ফাওমি"], ans: 1 },
+      { q: "৯. নিচের কোনটি লবণাক্ততা সহিষ্ণু ধানের জাত?", opts: ["ব্রি ধান-২৮", "ব্রি ধান-২৯", "ব্রি ধান-৪৭", "ব্রি ধান-৫১"], ans: 2 },
+      { q: "১০. নিচের কোনটি বন্যা সহিষ্ণু ধানের জাত?", opts: ["ব্রি ধান-৫১", "ব্রি ধান-৫৬", "ব্রি ধান-৬৭", "ব্রি ধান-৬২"], ans: 0 },
+      { q: "১১. ধানের জমিতে সেচ সাশ্রয়ী আধুনিক পদ্ধতি কোনটি?", opts: ["সর্জন পদ্ধতি", "AWD পদ্ধতি", "ধাপ পদ্ধতি", "ব্রিডিং পদ্ধতি"], ans: 1 },
+      { q: "১২. পুকুরের উপরিভাগের স্তরে কোন কার্প জাতীয় মাছ বাস করে?", opts: ["রুই", "কাতলা", "মৃগেল", "কালিবাউস"], ans: 1 },
+      { q: "১৩. পুকুরের মধ্যস্তরের খাবার গ্রহণকারী মাছ কোনটি?", opts: ["রুই", "কাতলা", "মৃগেল", "মিরর কার্প"], ans: 0 },
+      { q: "১৪. মাছের প্রাকৃতিক খাবার কোনটি?", opts: ["ফিশমিল", "খৈল", "প্ল্যাংকটন", "চালের কুঁড়া"], ans: 2 },
+      { q: "১৫. চিংড়ি কোন পর্বের প্রাণী?", opts: ["Chordata", "Arthropoda", "Mollusca", "Annelida"], ans: 1 },
+      { q: "১৬. চিংড়ির রক্তের রং হালকা নীলচে হয় কী থাকার কারণে?", opts: ["হিমোগ্লোবিন", "হিমোসায়ানিন", "ক্লোরোফিল", "মেলানিন"], ans: 1 },
+      { q: "১৭. আইপিএম (IPM) পদ্ধতিতে উপকারী পোকা হিসেবে কাজ করে কোনটি?", opts: ["মাজরা পোকা", "পামরি পোকা", "লেডি বার্ড বিটল", "বাদামি গাছ ফড়িং"], ans: 2 },
+      { q: "১৮. ১নং প্রশ্নের হিসাব অনুযায়ী A, B ও C গ্রুপের মোট উৎপাদিত দুধের পরিমাণ কত?", opts: ["৩,৫০০ লিটার", "৩,৭০০ লিটার", "৩,৮০০ লিটার", "৪,০০০ লিটার"], ans: 1 },
+      { q: "১৯. ২নং প্রশ্নের হিসাব অনুযায়ী A গ্রুপের বিক্রয়যোগ্য দুধের মূল্য কত?", opts: ["৬৬,০০০ টাকা", "৭৮,০০০ টাকা", "৫৬,১০০ টাকা", "৫৪,০০০ টাকা"], ans: 1 },
+      { q: "২০. জলবায়ু স্মার্ট কৃষি (CSA)-এর মূল লক্ষ্য কয়টি স্তম্ভের ওপর প্রতিষ্ঠিত?", opts: ["২টি", "৩টি", "৪টি", "৫টি"], ans: 1 }
+    ];
+
+    // Part 2: 20 Technical Skill MCQs (Field-Level Situations)
+    const mcqs2 = [
+      { q: "১. মাঠপর্যায়ে একজন কৃষকের ধানের পাতা নিচের দিক থেকে হলুদ হয়ে শুকিয়ে যাচ্ছে। একজন এক্সটেনশন অফিসার হিসেবে আপনার প্রথম পরামর্শ কী হবে?", opts: ["অতিরিক্ত কীটনাশক স্প্রে করা", "ইউরিয়া সার প্রয়োগ ও মাটির আর্দ্রতা পরীক্ষা করা", "জমি সম্পূর্ণ শুকিয়ে ফেলা", "তাৎক্ষণিক ফসল কেটে ফেলা"], ans: 1 },
+      { q: "২. ভোরে পুকুর পাড়ে গিয়ে দেখলেন মাছগুলো পানির ওপর ভেসে খাবি খাচ্ছে। তাৎক্ষণিক কী পদক্ষেপ নিতে বলবেন?", opts: ["পুকুরে সার দেওয়া", "অতিরিক্ত খাবার দেওয়া", "হাত/বাঁশ দিয়ে পানি নাড়ানো ও অক্সিজেন ট্যাবলেট বা এয়ারেটর চালানো", "পুকুরের পানি কমিয়ে ফেলা"], ans: 2 },
+      { q: "৩. একজন ঋণগ্রহীতা খামারি অভিযোগ করলেন যে তার মুরগি ঝিমোচ্ছে ও সবুজ পাতলা পায়খানা করছে। আপনার করণীয় কী?", opts: ["সুস্থ ও আক্রান্ত মুরগি আলাদা করে দ্রুত প্রাণিসম্পদ ডাক্তারের পরামর্শ নেওয়া", "সব মুরগি বাজারে বিক্রি করে দেওয়া", "বেশি করে ভিটামিন খাওয়ানো", "বিষয়টি এড়িয়ে যাওয়া"], ans: 0 },
+      { q: "৪. কোনো কৃষক নতুন ও উচ্চফলনশীল জাতের বীজ ব্যবহারে অনীহা প্রকাশ করলে আপনি কীভাবে তাকে রাজি করাবেন?", opts: ["জোরপূর্বক বীজ দিয়ে আসবেন", "ঋণ বন্ধের হুমকি দেবেন", "সফল প্রদর্শনী প্লট দেখিয়ে ও লাভ-ক্ষতির হিসাব বুঝিয়ে উদ্বুদ্ধ করবেন", "তার সাথে তর্ক করবেন"], ans: 2 },
+      { q: "৫. মাঠপর্যায়ে দলগত সভায় (VO Meeting) দুজন সদস্যের মধ্যে তীব্র মতবিরোধ দেখা দিলে আপনি কী করবেন?", opts: ["সভা বাতিল করে চলে যাবেন", "একজনের পক্ষ নেবেন", "শান্ত থেকে উভয়ের কথা শুনে নিরপেক্ষভাবে সমাধানের চেষ্টা করবেন", "উচ্চস্বরে দুজনকে থামাবেন"], ans: 2 },
+      { q: "৬. প্রাকৃতিক দুর্যোগ (যেমন: ঘূর্ণিঝড় বা বন্যা)-এর কারণে একজন কৃষকের ফসল নষ্ট হয়ে গেছে এবং তিনি কিস্তি দিতে পারছেন না। এক্ষেত্রে আপনার ভূমিকা কী হবে?", opts: ["জোর করে কিস্তি আদায় করবেন", "ক্ষয়ক্ষতির সঠিক তথ্য যাচাই করে ঊর্ধ্বতন কর্তৃপক্ষকে রিপোর্ট করবেন ও পুনর্বাসনের সহায়তা চাইবেন", "তার নামে মামলা করবেন", "কিছুই না করে অপেক্ষা করবেন"], ans: 1 },
+      { q: "৭. একজন কৃষক ধানের জমিতে প্রয়োজনের চেয়ে অতিরিক্ত কীটনাশক ব্যবহার করছেন। আপনি তাকে কী বোঝাবেন?", opts: ["এতে ফলন দ্বিগুণ হবে", "এতে খরচ বাড়বে, উপকারী পোকা মরবে ও পরিবেশের ক্ষতি হবে— তাই IPM ব্যবহার করুন", "আরও বেশি করে স্প্রে করতে বলবেন", "কোনো পরামর্শ দেবেন না"], ans: 1 },
+      { q: "৮. গ্রীষ্মকালে তীব্র তাপদাহে গাভীর দুধ উৎপাদন কমে গেলে খামারিকে কী পরামর্শ দেবেন?", opts: ["গাভীকে রোদে বেঁধে রাখতে বলবেন", "পর্যাপ্ত ঠান্ডা ও বিশুদ্ধ পানি, ছায়াযুক্ত ঘর এবং সহজপাচ্য সবুজ ঘাস দিতে বলবেন", "খাদ্য সম্পূর্ণ বন্ধ করে দিতে বলবেন", "শুধু শুকনো খড় খাওয়াতে বলবেন"], ans: 1 },
+      { q: "৯. নতুন এলাকায় কৃষি ঋণ বিতরণের আগে গ্রাহকের কোন বিষয়টি যাচাই করা সবচেয়ে বেশি জরুরি?", opts: ["তার বাড়ির রং কেমন", "তার প্রকৃত কৃষি অভিজ্ঞতা, জমির মালিকানা/লিজ ও ঋণ পরিশোধের সক্ষমতা", "তার আত্মীয়-স্বজনের সংখ্যা", "তার সামাজিক যোগাযোগ মাধ্যমের জনপ্রিয়তা"], ans: 1 },
+      { q: "১০. একজন সবজি চাষি তার ফসলের সঠিক ন্যায্যমূল্য পাচ্ছেন না। এক্সটেনশন অফিসার হিসেবে আপনি কী করবেন?", opts: ["ফসল চাষ বন্ধ করতে বলবেন", "স্থানীয় পাইকার বা কালেকশন পয়েন্ট/বাজার সংযোগ (Market Linkage) তৈরিতে সহায়তা করবেন", "নিজেই সব ফসল কিনে নেবেন", "বিষয়টি এড়িয়ে যাবেন"], ans: 1 },
+      { q: "১১. উপকূলীয় অঞ্চলে মাটির লবণাক্ততা বেশি এমন জমিতে কৃষক কী চাষ করলে ভালো ফলন পাবেন?", opts: ["সাধারণ ধান", "লবণাক্ততা সহিষ্ণু ধানের জাত (যেমন: ব্রি ধান-৪৭, ৬৭) ও সর্জন পদ্ধতিতে সবজি", "চা পাতা", "আপেল ও কমলা"], ans: 1 },
+      { q: "১২. পুকুরে সবুজ শেওলার আস্তরণ খুব বেশি পড়ে পানির রং গাঢ় সবুজ হয়ে গেলে কী পরামর্শ দেবেন?", opts: ["আরও ইউরিয়া ও টিএসপি সার দিতে বলবেন", "সাময়িকভাবে খাবার ও সার বন্ধ রেখে পুকুরে জাল টানা বা চুন প্রয়োগের পরামর্শ দেবেন", "পুকুরে মাছ ছেড়ে দিতে বলবেন", "মাছ তুলে ফেলতে বলবেন"], ans: 1 },
+      { q: "১৩. মাঠপর্যায়ে কাজ করার সময় একজন কৃষক আপনাকে জানালেন যে তার জমিতে বেগুনের ডগা ও ফল ছিদ্রকারী পোকার আক্রমণ হয়েছে। সবচেয়ে পরিবেশবান্ধব পরামর্শ কী?", opts: ["সেক্স ফেরোমন ফাঁদ ব্যবহার ও আক্রান্ত ডগা তুলে মাটিতে পুঁতে ফেলা", "প্রতিদিন বিষ স্প্রে করা", "জমি পুড়িয়ে ফেলা", "বেগুন গাছ কেটে ফেলা"], ans: 0 },
+      { q: "১৪. কোনো খামারি তার ঋণের টাকা কৃষি কাজে না লাগিয়ে ব্যক্তিগত অনুষ্ঠানে খরচ করার পরিকল্পনা করছেন। আপনি কী করবেন?", opts: ["এতে সম্মতি দেবেন", "ঋণের সঠিক ব্যবহার ও আয়-বর্ধনমূলক খাতে বিনিয়োগের গুরুত্ব বুঝিয়ে নিরুৎসাহিত করবেন", "তাকে অতিরিক্ত ঋণ দেবেন", "কোনো কথা বলবেন না"], ans: 1 },
+      { q: "১৫. মাছ চাষের পুকুর প্রস্তুতির সময় ক্ষতিকর গ্যাস ও জীবাণু দূর করতে কোন উপাদানটি ব্যবহার করা হয়?", opts: ["ইউরিয়া", "চুন (Lime)", "পটাশ", "জিংক"], ans: 1 },
+      { q: "১৬. একজন গরুর খামারি জানতে চাইলেন কখন তার গাভীকে কৃত্রিম প্রজনন (AI) করানো সবচেয়ে ভালো?", opts: ["যেকোনো সময়", "গরু ডাকে (Heat) আসার ১২–১৮ ঘণ্টার মধ্যে", "খাওয়ার পরপরই", "গোসল করানোর পর"], ans: 1 },
+      { q: "১৭. মাঠপর্যায়ে প্রাত্যহিক কাজের অগ্রগতি ও কৃষকের সমস্যাগুলো সঠিকভাবে ব্যবস্থাপনার জন্য সবচেয়ে কার্যকর অভ্যাস কোনটি?", opts: ["মনে মনে হিসাব রাখা", "নিয়মিত ফিল্ড নোটবুক বা ডিজিটাল ডায়েরিতে তথ্য ও ফলো-আপ রেকর্ড রাখা", "সপ্তাহ শেষে একসাথে অনুমান করে লেখা", "শুধু অফিসে বসে থাকা"], ans: 1 },
+      { q: "১৮. বৃষ্টির পানির অভাবে রোপা আমন ধানের জমিতে ফাটল দেখা দিলে সেচ ব্যবস্থাপনায় কী পরামর্শ দেবেন?", opts: ["জমিতে গভীর পানি জমিয়ে রাখতে বলবেন", "পরিমিত ও সাশ্রয়ী সেচ (AWD পদ্ধতি) দিতে বলবেন", "কোনো সেচ না দিয়ে অপেক্ষা করতে বলবেন", "বেশি করে সার দিতে বলবেন"], ans: 1 },
+      { q: "১৯. একজন নারী উদ্যোক্তা বাড়ির আঙিনায় কম পুঁজিতে আয় করতে চান। তাকে কোন কৃষিভিত্তিক কাজের পরামর্শ দেওয়া সবচেয়ে যুক্তিযুক্ত?", opts: ["বড় ট্রাক্টর কেনা", "বসতবাড়ির আঙিনায় সবজি চাষ, মাশরুম বা দেশি হাঁস-মুরগি পালন", "হাজার বিঘা জমিতে ধান চাষ", "চিংড়ি রপ্তানি ব্যবসা"], ans: 1 },
+      { q: "২০. একজন এক্সটেনশন অফিসার হিসেবে কৃষকের আস্থা অর্জনের সবচেয়ে বড় গুণ কোনটি?", opts: ["কঠোর আচরণ করা", "শুধু ইংরেজি শব্দে কথা বলা", "ধৈর্য ধরে কথা শোনা, সহজ ভাষায় বুঝিয়ে বলা এবং নিয়মিত ফলো-আপ করা", "সব সময় অফিসে থাকা"], ans: 2 }
+    ];
+
+    const letters = ["ক", "খ", "গ", "ঘ"];
+    const state = {
+      1: { score: 0, answered: new Set(), showAll: false, data: mcqs1 },
+      2: { score: 0, answered: new Set(), showAll: false, data: mcqs2 }
+    };
+
+    function renderQuiz(num) {
+      const container = document.getElementById(`mcq-container-${num}`);
+      container.innerHTML = "";
+      state[num].data.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = `mcq-card searchable ${num === 2 ? 'tech-card' : ''}`;
+
+        const qDiv = document.createElement("div");
+        qDiv.className = "mcq-q";
+        qDiv.textContent = item.q;
+        card.appendChild(qDiv);
+
+        const grid = document.createElement("div");
+        grid.className = "options-grid";
+
+        item.opts.forEach((opt, oIdx) => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn";
+          btn.innerHTML = `<b>${letters[oIdx]})</b> <span>${opt}</span>`;
+          btn.onclick = () => selectOption(num, idx, oIdx, btn, card);
+          grid.appendChild(btn);
+        });
+
+        card.appendChild(grid);
+
+        const ansLine = document.createElement("div");
+        ansLine.className = "mcq-answer-line";
+        ansLine.textContent = `✔ সঠিক উত্তর: ${letters[item.ans]}) ${item.opts[item.ans]}`;
+        card.appendChild(ansLine);
+
+        container.appendChild(card);
+      });
+    }
+
+    function selectOption(num, qIdx, oIdx, btn, card) {
+      const s = state[num];
+      if (s.answered.has(qIdx)) return;
+      s.answered.add(qIdx);
+      const correctIdx = s.data[qIdx].ans;
+      const buttons = card.querySelectorAll(".opt-btn");
+      if (oIdx === correctIdx) {
+        btn.classList.add("correct");
+        s.score++;
+      } else {
+        btn.classList.add("wrong");
+        buttons[correctIdx].classList.add("correct");
+      }
+      card.querySelector(".mcq-answer-line").style.display = "block";
+      document.getElementById(`scoreBoard${num}`).textContent = `স্কোর: ${s.score} / ${s.data.length}`;
+    }
+
+    function toggleAnswers(num) {
+      const s = state[num];
+      s.showAll = !s.showAll;
+      const container = document.getElementById(`mcq-container-${num}`);
+      const btn = document.getElementById(`toggleAnsBtn${num}`);
+      if (s.showAll) {
+        container.classList.add("show-all-answers");
+        btn.classList.add(num === 2 ? "tech-active" : "active");
+        btn.textContent = "উত্তর লুকান";
+      } else {
+        container.classList.remove("show-all-answers");
+        btn.classList.remove("active", "tech-active");
+        btn.textContent = "সব উত্তর দেখুন";
+      }
+    }
+
+    function resetQuiz(num) {
+      state[num].score = 0;
+      state[num].answered.clear();
+      document.getElementById(`scoreBoard${num}`).textContent = `স্কোর: 0 / ${state[num].data.length}`;
+      renderQuiz(num);
+    }
+
+    // Live Search Filter
+    document.getElementById("searchInput").addEventListener("input", function(e) {
+      const term = e.target.value.trim().toLowerCase();
+      document.querySelectorAll(".searchable").forEach(el => {
+        el.style.display = el.textContent.toLowerCase().includes(term) ? "" : "none";
+      });
+    });
+
+    // Dark Mode Toggle
+    document.getElementById("themeBtn").addEventListener("click", function() {
+      document.body.classList.toggle("dark-mode");
+      this.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+    });
+
+    // Bottom Nav Active State
+    function setActiveNav(el) {
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    // Toast Notification
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    // Direct PDF Download without Print Preview
+    function downloadDirectPDF() {
+      const element = document.getElementById("pdf-content");
+      const pdfBtn = document.getElementById("pdfBtn");
+      const wasDark = document.body.classList.contains("dark-mode");
+
+      if (wasDark) document.body.classList.remove("dark-mode");
+      element.classList.add("pdf-mode");
+      if (pdfBtn) pdfBtn.disabled = true;
+      showToast("PDF তৈরি হচ্ছে, সরাসরি ডাউনলোড হবে...");
+
+      const opt = {
+        margin:       [7, 7, 7, 7],
+        filename:     'BRAC_Extension_Officer_Suggestion_v2_Agri_Career_BD.pdf',
+        image:        { type: 'jpeg', quality: 0.96 },
+        html2canvas:  { scale: 2, useCORS: true, scrollY: 0 },
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
+      };
+
+      html2pdf().set(opt).from(element).save().then(() => {
+        element.classList.remove("pdf-mode");
+        if (wasDark) document.body.classList.add("dark-mode");
+        if (pdfBtn) pdfBtn.disabled = false;
+        showToast("✅ PDF ডাউনলোড সম্পন্ন হয়েছে!");
+      }).catch(() => {
+        element.classList.remove("pdf-mode");
+        if (wasDark) document.body.classList.add("dark-mode");
+        if (pdfBtn) pdfBtn.disabled = false;
+        showToast("দুঃখিত, ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।");
+      });
+    }
+
+    renderQuiz(1);
+    renderQuiz(2);
+  </script>
+</body>
+</html>
