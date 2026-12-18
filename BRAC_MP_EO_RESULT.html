@@ -1,643 +1,723 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BRAC লিখিত পরীক্ষার ফলাফল ২০২৬ | Agri Career Bangladesh</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Hind Siliguri for crisp Bengali typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons for crisp modern UI icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Hind Siliguri"', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#ecfdf5',
-                            100: '#d1fae5',
-                            200: '#a7f3d0',
-                            500: '#10b981',
-                            600: '#059669',
-                            700: '#047857',
-                            800: '#065f46',
-                            900: '#064e3b',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Hide scrollbar for horizontal chip scrolling on mobile */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        /* Smooth fade-in animation for search results */
-        @keyframes fadeSlideUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-result {
-            animation: fadeSlideUp 0.3s ease-out forwards;
-        }
-    </style>
-</head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRAC লিখিত পরীক্ষার ফলাফল ২০২৬ | Agri Career Bangladesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-soft: #f8faf9;
+      --ink: #0f172a;
+      --muted: #52606d;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #ccfbf1;
+      --border: #e2e8f0;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
 
-    <!-- Brand Header -->
-    <header class="bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-800 text-white shadow-lg sticky top-0 z-30">
-        <div class="max-w-3xl mx-auto px-4 py-4">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <!-- Brand Leaf Icon Badge -->
-                    <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center shadow-inner">
-                        <i data-lucide="sprout" class="w-6 h-6 text-emerald-200"></i>
-                    </div>
-                    <div>
-                        <h1 class="text-xl sm:text-2xl font-bold tracking-tight leading-tight">Agri Career Bangladesh</h1>
-                        <p class="text-emerald-100 text-xs sm:text-sm font-medium mt-0.5">
-                            BRAC লিখিত পরীক্ষার ফলাফল ২০২৬ (Extension Officer, Microinsurance)
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Hind Siliguri", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      padding-bottom: 36px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 18px 16px 20px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.18);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .date-chip {
+      font-size: 12px;
+      opacity: 0.92;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .topbar p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      opacity: 0.92;
+    }
+
+    .content {
+      padding: 14px 14px 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .search-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 42px 12px 14px;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--surface-soft);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      border: none;
+      background: #e2e8f0;
+      color: #334155;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      font-size: 15px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .clear-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-status {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .match-banner {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .match-banner.miss {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .chips-wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 6px;
+      scrollbar-width: none;
+    }
+
+    .chips-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .stat-lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .venue-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .venue-head {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .venue-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .venue-sub {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .count-pill {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .batch-block {
+      padding: 12px 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .batch-block:last-child {
+      border-bottom: none;
+    }
+
+    .batch-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .batch-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .batch-address {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .rolls-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .roll-pill {
+      text-align: center;
+      padding: 7px 4px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .roll-pill:hover {
+      border-color: var(--primary);
+    }
+
+    .roll-pill.hit {
+      background: #0f766e;
+      color: #fff;
+      border-color: #0f766e;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28);
+    }
+
+    .notice-card {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 16px 12px 4px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-row">
+        <span class="brand-badge">Agri Career Bangladesh</span>
+        <span class="date-chip">১৮ ডিসেম্বর, ২০২৬</span>
+      </div>
+      <h1>BRAC লিখিত পরীক্ষার ফলাফল</h1>
+      <p>Extension Officer, Microinsurance • Microfinance</p>
     </header>
 
-    <!-- Main Container -->
-    <main class="flex-1 w-full max-w-3xl mx-auto px-4 py-5 space-y-5">
-
-        <!-- Prominent Search Card -->
-        <section class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-4 sm:p-5">
-            <label for="rollInput" class="block text-sm font-semibold text-slate-700 mb-2">
-                রোল নম্বর দিয়ে ফলাফল খুঁজুন
-            </label>
-            <div class="relative flex items-center">
-                <span class="absolute left-3.5 text-emerald-600 pointer-events-none">
-                    <i data-lucide="search" class="w-5 h-5"></i>
-                </span>
-                <input 
-                    type="text" 
-                    id="rollInput" 
-                    inputmode="text"
-                    placeholder="যেমন: 02367 বা ০২৩৬৭" 
-                    class="w-full pl-11 pr-24 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-base sm:text-lg font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 focus:bg-white transition-all"
-                    autocomplete="off"
-                >
-                <!-- Clear Button -->
-                <button 
-                    id="clearBtn" 
-                    type="button"
-                    class="hidden absolute right-[78px] p-1.5 text-slate-400 hover:text-slate-600 rounded-full"
-                    aria-label="Clear search"
-                >
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-                <!-- Search Button -->
-                <button 
-                    id="searchBtn" 
-                    type="button"
-                    class="absolute right-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-semibold text-sm rounded-lg shadow-sm transition-all"
-                >
-                    খুঁজুন
-                </button>
-            </div>
-            <p class="text-xs text-slate-500 mt-2 flex items-center gap-1.5">
-                <i data-lucide="info" class="w-3.5 h-3.5 text-emerald-600"></i>
-                ইংরেজি (02367 / 2367) অথবা বাংলা (০২৩৬৭) যেকোনো ফরম্যাটে রোল নম্বর লিখতে পারবেন।
-            </p>
-        </section>
-
-        <!-- Dynamic Search Result Display Area -->
-        <section id="resultArea" class="hidden"></section>
-
-        <!-- Compact Stats Summary Grid -->
-        <section class="grid grid-cols-3 gap-2.5 sm:gap-4">
-            <div class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/70 shadow-sm text-center">
-                <div class="text-xs text-slate-500 font-medium">মোট নির্বাচিত</div>
-                <div class="text-xl sm:text-2xl font-bold text-emerald-700 mt-0.5">৫৯৮ জন</div>
-            </div>
-            <div class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/70 shadow-sm text-center">
-                <div class="text-xs text-slate-500 font-medium">মোট ভেন্যু</div>
-                <div class="text-xl sm:text-2xl font-bold text-teal-700 mt-0.5">৬ টি</div>
-            </div>
-            <div class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/70 shadow-sm text-center">
-                <div class="text-xs text-slate-500 font-medium">ইন্টারভিউ তারিখ</div>
-                <div class="text-sm sm:text-base font-bold text-slate-800 mt-1 leading-tight">১৯ ডিসেম্বর, ২০২৬</div>
-            </div>
-        </section>
-
-        <!-- Venue Filter Chips -->
-        <section>
-            <div class="flex items-center justify-between mb-2.5">
-                <h2 class="text-base font-bold text-slate-800 flex items-center gap-1.5">
-                    <i data-lucide="map-pin" class="w-4 h-4 text-emerald-600"></i>
-                    ভেন্যু অনুযায়ী তালিকা
-                </h2>
-                <span class="text-xs text-slate-500">ট্যাপ করে ফিল্টার করুন</span>
-            </div>
-            <div id="filterChips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
-                <!-- Chips injected by JavaScript -->
-            </div>
-        </section>
-
-        <!-- Expandable/Collapsible Browse List -->
-        <section id="venueList" class="space-y-3">
-            <!-- Accordion cards injected by JavaScript -->
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 mt-8 py-5 px-4 text-center">
-        <div class="max-w-3xl mx-auto">
-            <p class="text-sm font-semibold text-emerald-800">
-                তথ্যসূত্র: BRAC | উপস্থাপনায়: Agri Career Bangladesh
-            </p>
-            <p class="text-xs text-slate-500 mt-1">
-                প্রকাশের তারিখ: ১৮ ডিসেম্বর, ২০২৬ • সকল মূল সনদ ও এনআইডি (NID) সঙ্গে রাখতে ভুলবেন না।
-            </p>
+    <main class="content">
+      <section class="search-card">
+        <div class="search-box">
+          <input
+            id="searchInput"
+            class="search-input"
+            type="text"
+            inputmode="numeric"
+            placeholder="রোল নম্বর লিখুন (যেমন: 02367, 453 বা ০২৩৬৭)"
+            autocomplete="off"
+          />
+          <button id="clearBtn" class="clear-btn" aria-label="Clear search">✕</button>
         </div>
-    </footer>
+        <div id="matchBanner" class="match-banner" style="display: none;"></div>
+        <div class="search-status">
+          <span id="resultSummary">৭টি ভেন্যু লোড হয়েছে</span>
+          <span style="font-size:11.5px;">রোল ট্যাপ করলে কপি হবে</span>
+        </div>
+      </section>
 
-    <script>
-        // Exact dataset provided for all 6 venues (Total: 598 candidates)
-        const VENUE_DATA = [
-            {
-                id: 'mymensingh',
-                nameBn: 'ময়মনসিংহ',
-                nameEn: 'Mymensingh',
-                total: 128,
-                address: 'BRAC Learning Centre, Char Kalibari, Lalkuthi Darbar, Mymensingh',
-                batches: [
-                    {
-                        name: '1st Batch',
-                        date: '১৯ ডিসেম্বর, ২০২৬',
-                        time: 'সকাল ০৯:০০টা',
-                        rolls: [
-                            '02367', '02368', '02371', '02375', '02376', '02377', '02379', '02380', '02381', '02382',
-                            '02384', '02386', '02388', '02391', '02392', '02393', '02394', '02398', '02399', '02402',
-                            '02403', '02404', '02405', '02406', '02407', '02409', '02411', '02412', '02413', '02414',
-                            '02415', '02416', '02417', '02420', '02422', '02424', '02425', '02426', '02427', '02428',
-                            '02429', '02433', '02436', '02437', '02438', '02441', '02442', '02443', '02444', '02445',
-                            '02452', '02454'
-                        ]
-                    },
-                    {
-                        name: '2nd Batch',
-                        date: '১৯ ডিসেম্বর, ২০২৬',
-                        time: 'সকাল ১০:৪৫টা',
-                        rolls: [
-                            '02456', '02457', '02459', '02462', '02463', '02464', '02465', '02466', '02467', '02468',
-                            '02469', '02472', '02473', '02474', '02476', '02477', '02479', '02482', '02484', '02485',
-                            '02486', '02489', '02490', '02492', '02495', '02496', '02498', '02500', '02502', '02505',
-                            '02507', '02511', '02513', '02515', '02518', '02521', '02525', '02529', '02531', '02541',
-                            '02546', '02547', '02548', '02555', '02556', '02557', '02560', '02561', '02563', '02565',
-                            '02566', '02567', '02569', '02571', '02573', '02574', '02575', '02576', '02579', '02583',
-                            '02584', '02585', '02587', '02589', '02596', '02599', '02601', '02602', '02604', '02607',
-                            '02608', '02615', '02618', '02620', '02621', '02626'
-                        ]
-                    }
-                ]
-            },
-            {
-                id: 'dinajpur',
-                nameBn: 'দিনাজপুর',
-                nameEn: 'Dinajpur',
-                total: 140,
-                address: 'BRAC Learning Centre Dinajpur, Satmail, Basherhat, Dinajpur Sadar, Dinajpur',
-                batches: [
-                    {
-                        name: '1st Batch',
-                        date: '১৯ ডিসেম্বর, ২০২৬',
-                        time: 'সকাল ০৯:০০টা',
-                        rolls: [
-                            '01732', '01734', '01737', '01738', '01739', '01741', '01742', '01744', '01747', '01749',
-                            '01751', '01756', '01759', '01761', '01766', '01771', '01773', '01783', '01784', '01791',
-                            '01792', '01794', '01799', '01801', '01802', '01803', '01805', '01807', '01808', '01811',
-                            '01812', '01817', '01819', '01826', '01827', '01828', '01832', '01834', '01838', '01840',
-                            '01841', '01843', '01845', '01848', '01849', '01850', '01852', '01854', '01858', '01859',
-                            '01863', '01866', '01867', '01868', '01871', '01872', '01873', '01876', '01880', '01883',
-                            '01888', '01891', '01894', '01895', '01899', '01902', '01904', '01913', '01915', '01919',
-                            '01920', '01921'
-                        ]
-                    },
-                    {
-                        name: '2nd Batch',
-                        date: '১৯ ডিসেম্বর, ২০২৬',
-                        time: 'সকাল ১০:৪৫টা',
-                        rolls: [
-                            '01923', '01925', '01926', '01927', '01929', '01930', '01931', '01933', '01934', '01936',
-                            '01939', '01941', '01942', '01948', '01953', '01957', '01959', '01960', '01964', '01965',
-                            '01969', '01971', '01976', '01980', '01981', '01983', '01988', '01990', '01992', '01996',
-                            '02000', '02002', '02005', '02008', '02011', '02013', '02015', '02017', '02024', '02035',
-                            '02036', '02037', '02046', '02047', '02048', '02051', '02056', '02058', '02059', '02062',
-                            '02065', '02067', '02071', '02074', '02075', '02078', '02081', '02083', '02091', '02093',
-                            '02095', '02096', '02097', '02098', '02099', '02102', '02103', '02109'
-                        ]
-                    }
-                ]
-            },
-            {
-                id: 'barishal',
-                nameBn: 'বরিশাল',
-                nameEn: 'Barishal',
-                total: 61,
-                address: 'BRAC Learning Centre Barishal, Near Airport Police thana, Goriarpar, Barishal Sadar, Barishal',
-                batches: [
-                    {
-                        name: '1st Batch',
-                        date: '১৯ ডিসেম্বর, ২০২৬',
-                        time: 'সকাল ০৯:০০টা',
-                        rolls: [
-                            '1334', '1335', '1336', '1337', '1338', '1339', '1345', '1347', '1349', '1352',
-                            '1354', '1355', '1356', '1359', '1361', '1363', '1364', '1365', '1366', '1367',
-                            '1374', '1375', '1377', '1378', '1380', '1382', '1386', '1397', '1402', '1404'
-                        ]
-                    },
-                    {
-                        name: '2nd Batch',
-                        date: '১৯ ডিসেম্বর, ২০২৬',
-                        time: 'সকাল ১০:৪৫টা',
-                        rolls: [
-                            '1407', '1411', '1421', '1427', '1431', '1434', '1435', '1441', '1445', '1449',
-                            '1450', '1453', '1456', '1459', '1462', '1463', '1468', '1469', '1473', '1474',
-                            '1479', '1481', '1484', '1487', '1489', '1503', '1507', '1510', '1523', '1526',
-                            '1534'
-                        ]
-                    }
-                ]
-            },
-            {
-                id: 'chattogram',
-                nameBn: 'চট্টগ্রাম',
-                nameEn: 'Chattogram',
-                total: 101,
-                address: 'BRAC Learning Centre Chattogram, 18 SS Khalid Road, Kajir Dewri, Kotwali, Chattrogram',
-                batches: [
-                    {
-                        name: '1st Batch',
-                        date: '১৯ ডিসেম্বর, ২০২৬',
-                        time: 'সকাল ০৯:০০টা',
-                        rolls: [
-                            '30', '35', '40', '42', '43', '44', '50', '53', '54', '55',
-                            '57', '58', '65', '67', '70', '71', '76', '78', '79', '80',
-                            '84', '86', '89', '91', '93', '94', '98', '99', '101', '102',
-                            '103', '104', '106', '107', '115', '117', '121', '122', '125', '130',
-                            '132', '133', '134', '135', '136', '139', '142', '147', '148', '149'
-                        ]
-                    },
-                    {
-                        name: '2nd Batch',
-                        date: '১৯ ডিসেম্বর, ২০২৬',
-                        time: 'সকাল ১০:৪৫টা',
-                        rolls: [
-                            '157', '159', '161', '162', '163', '164', '168', '175', '176', '180',
-                            '182', '189', '196', '199', '203', '204', '205', '208', '209', '210',
-                            '211', '214', '217', '219', '221', '223', '227', '228', '229', '230',
-                            '234', '235', '237', '239', '240', '245', '247', '249', '251', '254',
-                            '256', '257', '258', '266', '269', '271', '272', '273', '275', '279',
-                            '280'
-                        ]
-                    }
-                ]
-            },
-            {
-                id: 'sreemongal',
-                nameBn: 'শ্রীমঙ্গল',
-                nameEn: 'Sreemongal',
-                total: 36,
-                address: 'BRAC Learning Centre Sreemongal, Uttar Uttarsur, Sreemongal, Moulvibazar',
-                batches: [
-                    {
-                        name: '1st Batch',
-                        date: '১৯ ডিসেম্বর, ২০২৬',
-                        time: 'সকাল ০৯:০০টা',
-                        rolls: [
-                            '3347', '3349', '3353', '3358', '3363', '3374', '3380', '3381', '3384', '3387',
-                            '3390', '3392', '3396', '3399', '3400', '3406', '3409', '3413', '3414', '3417',
-                            '3418', '3419', '3422', '3427', '3429', '3438', '3440', '3442', '3446', '3448',
-                            '3450', '3452', '3459', '3460', '3468', '3492'
-                        ]
-                    }
-                ]
-            },
-            {
-                id: 'jashore',
-                nameBn: 'যশোর',
-                nameEn: 'Jashore',
-                total: 132,
-                address: 'BRAC Learning Centre Jashore, Dharmotola, City Bypass Road, Jashore',
-                batches: [
-                    {
-                        name: '1st Batch',
-                        date: '১৯ ডিসেম্বর, ২০২৬',
-                        time: 'সকাল ০৯:০০টা',
-                        rolls: [
-                            '782', '783', '785', '786', '788', '791', '794', '798', '799', '801',
-                            '803', '804', '805', '807', '809', '815', '817', '818', '820', '822',
-                            '826', '827', '834', '836', '837', '838', '842', '843', '847', '852',
-                            '856', '857', '860', '861', '863', '865', '870', '871', '872', '874',
-                            '882', '884', '885', '886', '890', '891', '893', '895', '900', '901',
-                            '905', '908', '914', '915', '918', '919'
-                        ]
-                    },
-                    {
-                        name: '2nd Batch',
-                        date: '১৯ ডিসেম্বর, ২০২৬',
-                        time: 'সকাল ১০:৪৫টা',
-                        rolls: [
-                            '921', '924', '931', '932', '934', '937', '938', '941', '943', '945',
-                            '948', '952', '954', '956', '959', '962', '963', '964', '965', '967',
-                            '968', '970', '971', '972', '975', '984', '986', '987', '991', '992',
-                            '996', '998', '1003', '1004', '1007', '1011', '1014', '1016', '1018', '1019',
-                            '1021', '1023', '1024', '1025', '1026', '1030', '1040', '1041', '1053', '1054',
-                            '1055', '1058', '1060', '1064', '1065', '1067', '1074', '1077', '1078', '1079',
-                            '1080', '1087', '1089', '1092', '1097', '1098', '1101', '1103', '1104', '1105',
-                            '1118', '1119', '1121', '1123', '1128', '1136'
-                        ]
-                    }
-                ]
-            }
-        ];
+      <nav id="venueChips" class="chips-wrap" aria-label="Venue filters"></nav>
 
-        // Convert Bengali digits (০-৯) to English digits (0-9) and remove spaces
-        function normalizeRoll(input) {
-            const bnToEn = { '০': '0', '১': '1', '২': '2', '৩': '3', '৪': '4', '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9' };
-            return input
-                .toString()
-                .trim()
-                .replace(/[০-৯]/g, d => bnToEn[d])
-                .replace(/\s+/g, '');
-        }
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div id="statVenues" class="stat-val">7</div>
+          <div class="stat-lbl">মোট ভেন্যু</div>
+        </div>
+        <div class="stat-card">
+          <div id="statShown" class="stat-val">0</div>
+          <div class="stat-lbl">দেখানো রোল</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">১৯ ডিসে.</div>
+          <div class="stat-lbl">ইন্টারভিউ তারিখ</div>
+        </div>
+      </section>
 
-        // Convert English digits to Bengali for display where appropriate
-        function toBengaliNumber(num) {
-            const enToBn = { '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯' };
-            return num.toString().replace(/[0-9]/g, d => enToBn[d]);
-        }
+      <section id="resultsContainer" style="display:grid; gap:12px;"></section>
 
-        // Build a fast lookup index mapping normalized numeric string -> candidate record
-        const rollLookup = new Map();
-        VENUE_DATA.forEach(venue => {
-            venue.batches.forEach(batch => {
-                batch.rolls.forEach(roll => {
-                    const key = String(parseInt(roll, 10)); // Allows matching 02367 and 2367 seamlessly
-                    const exactKey = roll;
-                    const record = {
-                        roll: exactKey,
-                        venueNameBn: venue.nameBn,
-                        venueNameEn: venue.nameEn,
-                        address: venue.address,
-                        batchName: batch.name,
-                        date: batch.date,
-                        time: batch.time
-                    };
-                    rollLookup.set(exactKey, record);
-                    if (!rollLookup.has(key)) {
-                        rollLookup.set(key, record);
-                    }
-                });
-            });
+      <aside class="notice-card">
+        <strong>নির্দেশনা:</strong> ইন্টারভিউয়ের সময় সকল মূল শিক্ষাগত যোগ্যতার সনদ এবং জাতীয় পরিচয়পত্র (NID) সঙ্গে নিয়ে আসতে হবে। (চট্টগ্রাম PDF-এ প্রকাশের তারিখ ১৯ ডিসেম্বর উল্লেখ থাকলেও পোর্টালের ১৮ ডিসেম্বরের তালিকায় রয়েছে।)
+      </aside>
+
+      <footer class="footer">
+        প্রকাশনায়: <strong>Agri Career Bangladesh</strong> • অনানুষ্ঠানিক সার্চ সহায়িকা
+      </footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast">রোল কপি হয়েছে</div>
+
+  <script>
+    const DATA = [
+      {
+        id: "mymensingh",
+        name: "ময়মনসিংহ (BLC Mymensingh)",
+        dateNote: "১৮ ডিসেম্বর, ২০২৬",
+        totalDeclared: 128,
+        batches: [
+          {
+            label: "1st Batch",
+            schedule: "১৯ ডিসে. ২০২৬ • ০৯:০০ AM",
+            address: "BRAC Learning Centre, Char Kalibari, Lalkuthi Darbar, Mymensingh",
+            rolls: ["02367","02368","02371","02375","02376","02377","02379","02380","02381","02382","02384","02386","02388","02391","02392","02393","02394","02398","02399","02402","02403","02404","02405","02406","02407","02409","02411","02412","02413","02414","02415","02416","02417","02420","02422","02424","02425","02426","02427","02428","02429","02433","02436","02437","02438","02441","02442","02443","02444","02445","02452","02454"]
+          },
+          {
+            label: "2nd Batch",
+            schedule: "১৯ ডিসে. ২০২৬ • ১০:৪৫ AM",
+            address: "BRAC Learning Centre, Char Kalibari, Lalkuthi Darbar, Mymensingh",
+            rolls: ["02456","02457","02459","02462","02463","02464","02465","02466","02467","02468","02469","02472","02473","02474","02476","02477","02479","02482","02484","02485","02486","02489","02490","02492","02495","02496","02498","02500","02502","02505","02507","02511","02513","02515","02518","02521","02525","02529","02531","02541","02546","02547","02548","02555","02556","02557","02560","02561","02563","02565","02566","02567","02569","02571","02573","02574","02575","02576","02579","02583","02584","02585","02587","02589","02596","02599","02601","02602","02604","02607","02608","02615","02618","02620","02621","02626"]
+          }
+        ]
+      },
+      {
+        id: "dinajpur",
+        name: "দিনাজপুর (BLC Dinajpur)",
+        dateNote: "১৮ ডিসেম্বর, ২০২৬",
+        totalDeclared: 140,
+        batches: [
+          {
+            label: "1st Batch",
+            schedule: "১৯ ডিসে. ২০২৬ • ০৯:০০ AM",
+            address: "BRAC Learning Centre Dinajpur, Satmail, Basherhat, Dinajpur Sadar, Dinajpur",
+            rolls: ["01732","01734","01737","01738","01739","01741","01742","01744","01747","01749","01751","01756","01759","01761","01766","01771","01773","01783","01784","01791","01792","01794","01799","01801","01802","01803","01805","01807","01808","01811","01812","01817","01819","01826","01827","01828","01832","01834","01838","01840","01841","01843","01845","01848","01849","01850","01852","01854","01858","01859","01863","01866","01867","01868","01871","01872","01873","01876","01880","01883","01888","01891","01894","01895","01899","01902","01904","01913","01915","01919","01920","01921"]
+          },
+          {
+            label: "2nd Batch",
+            schedule: "১৯ ডিসে. ২০২৬ • ১০:৪৫ AM",
+            address: "BRAC Learning Centre Dinajpur, Satmail, Basherhat, Dinajpur Sadar, Dinajpur",
+            rolls: ["01923","01925","01926","01927","01929","01930","01931","01933","01934","01936","01939","01941","01942","01948","01953","01957","01959","01960","01964","01965","01969","01971","01976","01980","01981","01983","01988","01990","01992","01996","02000","02002","02005","02008","02011","02013","02015","02017","02024","02035","02036","02037","02046","02047","02048","02051","02056","02058","02059","02062","02065","02067","02071","02074","02075","02078","02081","02083","02091","02093","02095","02096","02097","02098","02099","02102","02103","02109"]
+          }
+        ]
+      },
+      {
+        id: "barishal",
+        name: "বরিশাল (BLC Barishal)",
+        dateNote: "১৮ ডিসেম্বর, ২০২৬",
+        totalDeclared: 61,
+        batches: [
+          {
+            label: "1st Batch",
+            schedule: "১৯ ডিসে. ২০২৬ • ০৯:০০ AM",
+            address: "BRAC Learning Centre Barishal, Near Airport Police thana, Goriarpar, Barishal Sadar",
+            rolls: ["1334","1335","1336","1337","1338","1339","1345","1347","1349","1352","1354","1355","1356","1359","1361","1363","1364","1365","1366","1367","1374","1375","1377","1378","1380","1382","1386","1397","1402","1404"]
+          },
+          {
+            label: "2nd Batch",
+            schedule: "১৯ ডিসে. ২০২৬ • ১০:৪৫ AM",
+            address: "BRAC Learning Centre Barishal, Near Airport Police thana, Goriarpar, Barishal Sadar",
+            rolls: ["1407","1411","1421","1427","1431","1434","1435","1441","1445","1449","1450","1453","1456","1459","1462","1463","1468","1469","1473","1474","1479","1481","1484","1487","1489","1503","1507","1510","1523","1526","1534"]
+          }
+        ]
+      },
+      {
+        id: "chattogram",
+        name: "চট্টগ্রাম (BLC Chattogram)",
+        dateNote: "১৯ ডিসেম্বর, ২০২৬ (PDF)",
+        totalDeclared: 101,
+        batches: [
+          {
+            label: "1st Batch",
+            schedule: "১৯ ডিসে. ২০২৬ • ০৯:০০ AM",
+            address: "BRAC Learning Centre Chattogram, 18 SS Khalid Road, Kajir Dewri, Kotwali",
+            rolls: ["30","35","40","42","43","44","50","53","54","55","57","58","65","67","70","71","76","78","79","80","84","86","89","91","93","94","98","99","101","102","103","104","106","107","115","117","121","122","125","130","132","133","134","135","136","139","142","147","148","149"]
+          },
+          {
+            label: "2nd Batch",
+            schedule: "১৯ ডিসে. ২০২৬ • ১০:৪৫ AM",
+            address: "BRAC Learning Centre Chattogram, 18 SS Khalid Road, Kajir Dewri, Kotwali",
+            rolls: ["157","159","161","162","163","164","168","175","176","180","182","189","196","199","203","204","205","208","209","210","211","214","217","219","221","223","227","228","229","230","234","235","237","239","240","245","247","249","251","254","256","257","258","266","269","271","272","273","275","279","280"]
+          }
+        ]
+      },
+      {
+        id: "sreemongal",
+        name: "শ্রীমঙ্গল (BLC Sreemongal)",
+        dateNote: "১৮ ডিসেম্বর, ২০২৬",
+        totalDeclared: 36,
+        batches: [
+          {
+            label: "1st Batch",
+            schedule: "১৯ ডিসে. ২০২৬ • ০৯:০০ AM",
+            address: "BRAC Learning Centre Sreemongal, Uttar Uttarsur, Sreemongal, Moulvibazar",
+            rolls: ["3347","3349","3353","3358","3363","3374","3380","3381","3384","3387","3390","3392","3396","3399","3400","3406","3409","3413","3414","3417","3418","3419","3422","3427","3429","3438","3440","3442","3446","3448","3450","3452","3459","3460","3468","3492"]
+          }
+        ]
+      },
+      {
+        id: "jashore",
+        name: "যশোর (BLC Jashore)",
+        dateNote: "১৮ ডিসেম্বর, ২০২৬",
+        totalDeclared: 132,
+        batches: [
+          {
+            label: "1st Batch",
+            schedule: "১৯ ডিসে. ২০২৬ • ০৯:০০ AM",
+            address: "BRAC Learning Centre Jashore, Dharmotola, City Bypass Road, Jashore",
+            rolls: ["782","783","785","786","788","791","794","798","799","801","803","804","805","807","809","815","817","818","820","822","826","827","834","836","837","838","842","843","847","852","856","857","860","861","863","865","870","871","872","874","882","884","885","886","890","891","893","895","900","901","905","908","914","915","918","919"]
+          },
+          {
+            label: "2nd Batch",
+            schedule: "১৯ ডিসে. ২০২৬ • ১০:৪৫ AM",
+            address: "BRAC Learning Centre Jashore, Dharmotola, City Bypass Road, Jashore",
+            rolls: ["921","924","931","932","934","937","938","941","943","945","948","952","954","956","959","962","963","964","965","967","968","970","971","972","975","984","986","987","991","992","996","998","1003","1004","1007","1011","1014","1016","1018","1019","1021","1023","1024","1025","1026","1030","1040","1041","1053","1054","1055","1058","1060","1064","1065","1067","1074","1077","1078","1079","1080","1087","1089","1092","1097","1098","1101","1103","1104","1105","1118","1119","1121","1123","1128","1136"]
+          }
+        ]
+      },
+      {
+        id: "cumilla",
+        name: "কুমিল্লা (BLC Cumilla)",
+        dateNote: "১৮ ডিসেম্বর, ২০২৬",
+        totalDeclared: 50,
+        batches: [
+          {
+            label: "1st Batch",
+            schedule: "১৯ ডিসে. ২০২৬ • ০৯:০০ AM",
+            address: "BRAC Learning Centre Cumilla, Jagurjuli Biswaroad, Cumilla Adarsha Sadar, Cumilla",
+            rolls: ["453","454","458","459","461","463","468","471","478","479","480","481","482","483","484","485","486","487","488","489","490","492","494","497","499"]
+          },
+          {
+            label: "2nd Batch",
+            schedule: "১৯ ডিসে. ২০২৬ • ১০:৪৫ AM",
+            address: "BRAC Learning Centre Cumilla, Jagurjuli Biswaroad, Cumilla Adarsha Sadar, Cumilla",
+            rolls: ["500","504","505","508","509","510","513","517","518","521","525","527","528","530","534","536","538","539","541","544","561","571","574","576","579"]
+          }
+        ]
+      }
+    ];
+
+    const BN_MAP = { "০":"0","১":"1","২":"2","৩":"3","৪":"4","৫":"5","৬":"6","৭":"7","৮":"8","৯":"9" };
+    const normalizeDigits = (str) => str.replace(/[০-৯]/g, d => BN_MAP[d]).trim();
+    const normalizeRoll = (r) => r.replace(/^0+/, "") || "0";
+
+    let activeVenue = "all";
+    let query = "";
+
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const venueChips = document.getElementById("venueChips");
+    const resultsContainer = document.getElementById("resultsContainer");
+    const matchBanner = document.getElementById("matchBanner");
+    const resultSummary = document.getElementById("resultSummary");
+    const statVenues = document.getElementById("statVenues");
+    const statShown = document.getElementById("statShown");
+    const toast = document.getElementById("toast");
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1600);
+    }
+
+    function renderChips() {
+      const allChip = `<button class="chip ${activeVenue === "all" ? "active" : ""}" data-id="all">সব ভেন্যু (৭)</button>`;
+      const venueChipHtml = DATA.map(v =>
+        `<button class="chip ${activeVenue === v.id ? "active" : ""}" data-id="${v.id}">${v.name.split(" ")[0]}</button>`
+      ).join("");
+      venueChips.innerHTML = allChip + venueChipHtml;
+
+      venueChips.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeVenue = btn.dataset.id;
+          renderChips();
+          renderResults();
+        });
+      });
+    }
+
+    function matchesQuery(roll, rawQ) {
+      if (!rawQ) return false;
+      const q = normalizeDigits(rawQ).toLowerCase();
+      return roll.toLowerCase().includes(q) || normalizeRoll(roll) === normalizeRoll(q);
+    }
+
+    function renderResults() {
+      const q = normalizeDigits(query);
+      const venues = activeVenue === "all" ? DATA : DATA.filter(v => v.id === activeVenue);
+
+      let totalShownRolls = 0;
+      let matchedItems = [];
+      let cardsHtml = "";
+
+      venues.forEach(venue => {
+        const filteredBatches = venue.batches
+          .map(batch => {
+            const rolls = q ? batch.rolls.filter(r => matchesQuery(r, q)) : batch.rolls;
+            return { ...batch, rolls };
+          })
+          .filter(batch => batch.rolls.length > 0);
+
+        if (filteredBatches.length === 0) return;
+
+        const venueRollCount = filteredBatches.reduce((sum, b) => sum + b.rolls.length, 0);
+        totalShownRolls += venueRollCount;
+
+        filteredBatches.forEach(b => {
+          b.rolls.forEach(r => {
+            if (q) matchedItems.push({ venue: venue.name, batch: b.label, schedule: b.schedule, roll: r });
+          });
         });
 
-        let activeFilter = 'all';
+        cardsHtml += `
+          <article class="venue-card">
+            <div class="venue-head">
+              <div>
+                <h2 class="venue-title">${venue.name}</h2>
+                <p class="venue-sub">তারিখ: ${venue.dateNote} • মোট ঘোষিত: ${venue.totalDeclared} জন</p>
+              </div>
+              <span class="count-pill">${venueRollCount} রোল</span>
+            </div>
+            ${filteredBatches.map(batch => `
+              <div class="batch-block">
+                <div class="batch-meta">
+                  <span class="batch-title">${batch.label}</span>
+                  <span style="font-size:12px; color:#475569;">${batch.schedule}</span>
+                </div>
+                <div class="batch-address">${batch.address}</div>
+                <div class="rolls-grid">
+                  ${batch.rolls.map(roll => `
+                    <button type="button" class="roll-pill ${q ? "hit" : ""}" data-roll="${roll}">${roll}</button>
+                  `).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </article>
+        `;
+      });
 
-        const rollInput = document.getElementById('rollInput');
-        const clearBtn = document.getElementById('clearBtn');
-        const searchBtn = document.getElementById('searchBtn');
-        const resultArea = document.getElementById('resultArea');
-        const filterChipsContainer = document.getElementById('filterChips');
-        const venueListContainer = document.getElementById('venueList');
+      statVenues.textContent = venues.length;
+      statShown.textContent = totalShownRolls;
 
-        // Render Venue Filter Chips
-        function renderChips() {
-            const totalAll = VENUE_DATA.reduce((sum, v) => sum + v.total, 0);
-            const chips = [
-                { id: 'all', label: `সকল (${toBengaliNumber(totalAll)})` },
-                ...VENUE_DATA.map(v => ({ id: v.id, label: `${v.nameBn} (${toBengaliNumber(v.total)})` }))
-            ];
+      if (!q) {
+        matchBanner.style.display = "none";
+        resultSummary.textContent = `${venues.length}টি ভেন্যুতে মোট ${totalShownRolls}টি রোল`;
+      } else if (matchedItems.length > 0) {
+        const first = matchedItems[0];
+        matchBanner.className = "match-banner";
+        matchBanner.style.display = "block";
+        matchBanner.textContent = `✓ ${matchedItems.length}টি ম্যাচ পাওয়া গেছে — রোল ${first.roll} (${first.venue}, ${first.batch})`;
+        resultSummary.textContent = `"${query}" এর জন্য ${matchedItems.length}টি ফলাফল`;
+      } else {
+        matchBanner.className = "match-banner miss";
+        matchBanner.style.display = "block";
+        matchBanner.textContent = `✕ "${query}" রোলটি নির্বাচিত তালিকায় পাওয়া যায়নি।`;
+        resultSummary.textContent = "০টি ফলাফল";
+        cardsHtml = `<div class="search-card" style="text-align:center; color:#64748b;">অন্য ভেন্যু সিলেক্ট করে বা রোল যাচাই করে আবার চেষ্টা করুন।</div>`;
+      }
 
-            filterChipsContainer.innerHTML = chips.map(chip => {
-                const isActive = activeFilter === chip.id;
-                const activeClasses = isActive
-                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                    : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-300 hover:text-emerald-700';
-                return `
-                    <button 
-                        type="button"
-                        data-filter="${chip.id}"
-                        class="shrink-0 px-3.5 py-2 rounded-full text-sm font-semibold border transition-all active:scale-95 ${activeClasses}"
-                    >
-                        ${chip.label}
-                    </button>
-                `;
-            }).join('');
+      resultsContainer.innerHTML = cardsHtml;
 
-            // Attach click listeners
-            filterChipsContainer.querySelectorAll('button').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    activeFilter = btn.dataset.filter;
-                    renderChips();
-                    renderVenueList(activeFilter !== 'all'); // Auto-expand when filtering a single venue
-                });
-            });
-        }
-
-        // Render Expandable/Collapsible Venue & Batch Lists
-        function renderVenueList(autoExpand = false) {
-            const filtered = activeFilter === 'all'
-                ? VENUE_DATA
-                : VENUE_DATA.filter(v => v.id === activeFilter);
-
-            venueListContainer.innerHTML = filtered.map((venue, index) => {
-                const isOpen = autoExpand || (filtered.length === 1) || (index === 0 && activeFilter === 'all');
-                const batchesHtml = venue.batches.map(batch => `
-                    <div class="pt-3 border-t border-slate-100 first:border-t-0 first:pt-0">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-100">
-                                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-                                ${batch.name} • ${batch.time}
-                            </span>
-                            <span class="text-xs font-medium text-slate-500">
-                                মোট: ${toBengaliNumber(batch.rolls.length)} জন
-                            </span>
-                        </div>
-                        <div class="grid grid-cols-4 sm:grid-cols-6 gap-1.5">
-                            ${batch.rolls.map(roll => `
-                                <button 
-                                    type="button"
-                                    onclick="selectRollFromList('${roll}')"
-                                    class="py-1.5 px-1 text-center rounded-lg bg-slate-50 hover:bg-emerald-100 hover:text-emerald-800 border border-slate-200/80 text-xs sm:text-sm font-semibold text-slate-700 transition-colors"
-                                >
-                                    ${roll}
-                                </button>
-                            `).join('')}
-                        </div>
-                    </div>
-                `).join('');
-
-                return `
-                    <details class="group bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden" ${isOpen ? 'open' : ''}>
-                        <summary class="flex items-center justify-between p-4 cursor-pointer list-none select-none hover:bg-slate-50 transition-colors">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-sm border border-emerald-100">
-                                    ${toBengaliNumber(venue.total)}
-                                </div>
-                                <div>
-                                    <h3 class="text-base font-bold text-slate-800">${venue.nameBn} <span class="text-slate-400 font-medium text-xs">(${venue.nameEn})</span></h3>
-                                    <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">${venue.address}</p>
-                                </div>
-                            </div>
-                            <span class="text-slate-400 group-open:rotate-180 transition-transform duration-200 ml-2 shrink-0">
-                                <i data-lucide="chevron-down" class="w-5 h-5"></i>
-                            </span>
-                        </summary>
-                        <div class="px-4 pb-4 space-y-4 bg-white">
-                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-600 flex items-start gap-2">
-                                <i data-lucide="map-pin" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
-                                <span><strong class="text-slate-700">ঠিকানা:</strong> ${venue.address}</span>
-                            </div>
-                            ${batchesHtml}
-                        </div>
-                    </details>
-                `;
-            }).join('');
-
-            lucide.createIcons();
-        }
-
-        // Handle roll selection directly from list
-        window.selectRollFromList = function(roll) {
-            rollInput.value = roll;
-            performSearch();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-
-        // Execute Roll Number Search
-        function performSearch() {
-            const rawValue = rollInput.value.trim();
-            if (!rawValue) {
-                clearBtn.classList.add('hidden');
-                resultArea.classList.add('hidden');
-                resultArea.innerHTML = '';
-                return;
-            }
-
-            clearBtn.classList.remove('hidden');
-            const normalized = normalizeRoll(rawValue);
-            const numericKey = /^\d+$/.test(normalized) ? String(parseInt(normalized, 10)) : normalized;
-            const match = rollLookup.get(normalized) || rollLookup.get(numericKey);
-
-            resultArea.classList.remove('hidden');
-
-            if (match) {
-                resultArea.innerHTML = `
-                    <div class="animate-result bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-500 rounded-2xl p-4 sm:p-6 shadow-md">
-                        <div class="flex items-start gap-3 mb-4">
-                            <div class="w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-                                <i data-lucide="check-circle-2" class="w-6 h-6"></i>
-                            </div>
-                            <div>
-                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-200/70 text-emerald-900 text-xs font-bold mb-1">
-                                    নির্বাচিত (Selected)
-                                </span>
-                                <h2 class="text-lg sm:text-xl font-bold text-emerald-900 leading-snug">
-                                    অভিনন্দন! আপনি নির্বাচিত হয়েছেন
-                                </h2>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2.5 sm:gap-3 bg-white/90 rounded-xl p-3.5 border border-emerald-100">
-                            <div>
-                                <div class="text-xs text-slate-500 font-medium">রোল নম্বর</div>
-                                <div class="text-lg font-bold text-emerald-700">${match.roll}</div>
-                            </div>
-                            <div>
-                                <div class="text-xs text-slate-500 font-medium">লিখিত পরীক্ষার ভেন্যু</div>
-                                <div class="text-base font-bold text-slate-800">${match.venueNameBn} (${match.venueNameEn})</div>
-                            </div>
-                            <div>
-                                <div class="text-xs text-slate-500 font-medium">ব্যাচ</div>
-                                <div class="text-sm sm:text-base font-bold text-slate-800">${match.batchName}</div>
-                            </div>
-                            <div>
-                                <div class="text-xs text-slate-500 font-medium">ইন্টারভিউ তারিখ ও সময়</div>
-                                <div class="text-sm font-bold text-slate-800">${match.date}</div>
-                                <div class="text-xs font-semibold text-emerald-700">${match.time}</div>
-                            </div>
-                        </div>
-
-                        <div class="mt-3 space-y-2 text-xs sm:text-sm">
-                            <div class="flex items-start gap-2 bg-white/80 rounded-xl p-3 border border-emerald-100">
-                                <i data-lucide="map-pin" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
-                                <div>
-                                    <span class="font-bold text-slate-700">ভেন্যুর পূর্ণ ঠিকানা:</span>
-                                    <span class="text-slate-600">${match.address}</span>
-                                </div>
-                            </div>
-                            <div class="flex items-start gap-2 bg-amber-50 rounded-xl p-3 border border-amber-200/80 text-amber-900">
-                                <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
-                                <div>
-                                    <span class="font-bold">নির্দেশনা:</span> সকল মূল শিক্ষাগত যোগ্যতার সনদ এবং জাতীয় পরিচয়পত্র (NID) সঙ্গে নিয়ে আসতে হবে।
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            } else {
-                resultArea.innerHTML = `
-                    <div class="animate-result bg-amber-50 border border-amber-300 rounded-2xl p-4 sm:p-5 shadow-sm flex items-start gap-3">
-                        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-                            <i data-lucide="search-x" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-base font-bold text-amber-900">
-                                দুঃখিত, এই রোল নম্বরটি নির্বাচিত তালিকায় পাওয়া যায়নি।
-                            </h3>
-                            <p class="text-xs sm:text-sm text-amber-800/90 mt-1">
-                                আপনি লিখেছেন: <strong class="font-bold">"${rawValue}"</strong>। অনুগ্রহ করে রোল নম্বরটি আরেকবার যাচাই করে চেষ্টা করুন।
-                            </p>
-                        </div>
-                    </div>
-                `;
-            }
-
-            lucide.createIcons();
-        }
-
-        // Event Listeners
-        rollInput.addEventListener('input', performSearch);
-        rollInput.addEventListener('keydown', e => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                performSearch();
-                rollInput.blur();
-            }
+      resultsContainer.querySelectorAll(".roll-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          const val = pill.dataset.roll;
+          navigator.clipboard?.writeText(val);
+          showToast(`রোল ${val} কপি হয়েছে`);
         });
-        searchBtn.addEventListener('click', performSearch);
-        clearBtn.addEventListener('click', () => {
-            rollInput.value = '';
-            performSearch();
-            rollInput.focus();
-        });
+      });
+    }
 
-        // Initial Render
-        renderChips();
-        renderVenueList();
-        lucide.createIcons();
-    </script>
+    searchInput.addEventListener("input", (e) => {
+      query = e.target.value;
+      clearBtn.classList.toggle("visible", query.length > 0);
+      renderResults();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      query = "";
+      searchInput.value = "";
+      clearBtn.classList.remove("visible");
+      renderResults();
+      searchInput.focus();
+    });
+
+    renderChips();
+    renderResults();
+  </script>
 </body>
 </html>
