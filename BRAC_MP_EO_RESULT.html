@@ -391,14 +391,14 @@
             class="search-input"
             type="text"
             inputmode="numeric"
-            placeholder="রোল নম্বর লিখুন (যেমন: 02367, 453 বা ০২৩৬৭)"
+            placeholder="রোল নম্বর লিখুন (যেমন: 02367, 2823 বা ২৮২৩)"
             autocomplete="off"
           />
           <button id="clearBtn" class="clear-btn" aria-label="Clear search">✕</button>
         </div>
         <div id="matchBanner" class="match-banner" style="display: none;"></div>
         <div class="search-status">
-          <span id="resultSummary">৭টি ভেন্যু লোড হয়েছে</span>
+          <span id="resultSummary">৮টি ভেন্যু লোড হয়েছে</span>
           <span style="font-size:11.5px;">রোল ট্যাপ করলে কপি হবে</span>
         </div>
       </section>
@@ -407,7 +407,7 @@
 
       <section class="stats-grid">
         <div class="stat-card">
-          <div id="statVenues" class="stat-val">7</div>
+          <div id="statVenues" class="stat-val">8</div>
           <div class="stat-lbl">মোট ভেন্যু</div>
         </div>
         <div class="stat-card">
@@ -569,6 +569,26 @@
             rolls: ["500","504","505","508","509","510","513","517","518","521","525","527","528","530","534","536","538","539","541","544","561","571","574","576","579"]
           }
         ]
+      },
+      {
+        id: "rajshahi",
+        name: "রাজশাহী (BLC Rajshahi)",
+        dateNote: "১৮ ডিসেম্বর, ২০২৬",
+        totalDeclared: 111,
+        batches: [
+          {
+            label: "1st Batch",
+            schedule: "১৯ ডিসে. ২০২৬ • ০৯:০০ AM",
+            address: "BRAC Learning Centre Rajshahi, Vugroil, Airport Road, Baya, Paba, Rajshahi",
+            rolls: ["2823","2826","2831","2832","2834","2837","2840","2848","2852","2855","2856","2858","2859","2863","2865","2869","2870","2875","2877","2888","2893","2895","2896","2903","2904","2906","2907","2911","2912","2917","2919","2921","2923","2924","2925","2927","2932","2933","2937","2939","2946","2948","2951","2955","2956","2957","2960","2962","2964","2966","2969","2978","2979","2984"]
+          },
+          {
+            label: "2nd Batch",
+            schedule: "১৯ ডিসে. ২০২৬ • ১০:৪৫ AM",
+            address: "BRAC Learning Centre Rajshahi, Vugroil, Airport Road, Baya, Paba, Rajshahi",
+            rolls: ["2985","2986","2987","2988","2989","2994","2995","2997","2999","3000","3001","3002","3008","3011","3012","3014","3015","3020","3023","3024","3029","3030","3033","3041","3043","3044","3045","3049","3051","3053","3054","3055","3057","3058","3059","3062","3064","3065","3066","3071","3072","3073","3074","3075","3079","3081","3092","3093","3095","3097","3109","3118","3130","3131","3139","3141","3144"]
+          }
+        ]
       }
     ];
 
@@ -596,7 +616,7 @@
     }
 
     function renderChips() {
-      const allChip = `<button class="chip ${activeVenue === "all" ? "active" : ""}" data-id="all">সব ভেন্যু (৭)</button>`;
+      const allChip = `<button class="chip ${activeVenue === "all" ? "active" : ""}" data-id="all">সব ভেন্যু (৮)</button>`;
       const venueChipHtml = DATA.map(v =>
         `<button class="chip ${activeVenue === v.id ? "active" : ""}" data-id="${v.id}">${v.name.split(" ")[0]}</button>`
       ).join("");
