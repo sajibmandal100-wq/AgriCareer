@@ -391,14 +391,14 @@
             class="search-input"
             type="text"
             inputmode="numeric"
-            placeholder="রোল নম্বর লিখুন (যেমন: 02367, 2823 বা ২৮২৩)"
+            placeholder="রোল নম্বর লিখুন (যেমন: 02367, 3695 বা ৩৬৯৫)"
             autocomplete="off"
           />
           <button id="clearBtn" class="clear-btn" aria-label="Clear search">✕</button>
         </div>
         <div id="matchBanner" class="match-banner" style="display: none;"></div>
         <div class="search-status">
-          <span id="resultSummary">৮টি ভেন্যু লোড হয়েছে</span>
+          <span id="resultSummary">৯টি ভেন্যু লোড হয়েছে</span>
           <span style="font-size:11.5px;">রোল ট্যাপ করলে কপি হবে</span>
         </div>
       </section>
@@ -407,7 +407,7 @@
 
       <section class="stats-grid">
         <div class="stat-card">
-          <div id="statVenues" class="stat-val">8</div>
+          <div id="statVenues" class="stat-val">9</div>
           <div class="stat-lbl">মোট ভেন্যু</div>
         </div>
         <div class="stat-card">
@@ -589,6 +589,26 @@
             rolls: ["2985","2986","2987","2988","2989","2994","2995","2997","2999","3000","3001","3002","3008","3011","3012","3014","3015","3020","3023","3024","3029","3030","3033","3041","3043","3044","3045","3049","3051","3053","3054","3055","3057","3058","3059","3062","3064","3065","3066","3071","3072","3073","3074","3075","3079","3081","3092","3093","3095","3097","3109","3118","3130","3131","3139","3141","3144"]
           }
         ]
+      },
+      {
+        id: "uttara",
+        name: "উত্তরা (BLC Uttara)",
+        dateNote: "১৮ ডিসেম্বর, ২০২৬",
+        totalDeclared: 81,
+        batches: [
+          {
+            label: "1st Batch",
+            schedule: "১৯ ডিসে. ২০২৬ • ০৯:০০ AM",
+            address: "BRAC Learning Center, Uttara, Ashkona, Biman Bandor, Dhaka",
+            rolls: ["3695","3702","3706","3709","3715","3718","3719","3720","3721","3723","3724","3727","3728","3731","3734","3737","3740","3741","3742","3743","3744","3745","3746","3749","3752","3757","3766","3767","3769","3771","3774","3781","3786","3788","3792","3793","3794","3795","3797","3798"]
+          },
+          {
+            label: "2nd Batch",
+            schedule: "১৯ ডিসে. ২০২৬ • ১০:৪৫ AM",
+            address: "BRAC Learning Center, Uttara, Ashkona, Biman Bandor, Dhaka",
+            rolls: ["3802","3805","3806","3807","3809","3812","3817","3818","3819","3821","3822","3824","3828","3830","3833","3836","3838","3840","3842","3849","3859","3861","3862","3870","3875","3876","3881","3883","3884","3885","3890","3892","3893","3894","3897","3898","3901","3906","3908","3909","3911"]
+          }
+        ]
       }
     ];
 
@@ -616,7 +636,7 @@
     }
 
     function renderChips() {
-      const allChip = `<button class="chip ${activeVenue === "all" ? "active" : ""}" data-id="all">সব ভেন্যু (৮)</button>`;
+      const allChip = `<button class="chip ${activeVenue === "all" ? "active" : ""}" data-id="all">সব ভেন্যু (৯)</button>`;
       const venueChipHtml = DATA.map(v =>
         `<button class="chip ${activeVenue === v.id ? "active" : ""}" data-id="${v.id}">${v.name.split(" ")[0]}</button>`
       ).join("");
