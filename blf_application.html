@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>নিয়োগ বিজ্ঞপ্তি | Agri Career Bangladesh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --forest-deep: #083d1e;
+            --forest: #0d5c2e;
+            --emerald: #177842;
+            --emerald-border: #cde4d6;
+            --whatsapp: #16a34a;
+            --whatsapp-dark: #15803d;
+            --text-main: #14221a;
+            --text-muted: #4b5d53;
+            --line: #e2ebe5;
+            --surface: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #e2eee6 0%, #f4f7f5 100%);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 8px;
+        }
+
+        .mobile-shell {
+            width: 100%;
+            max-width: 430px;
+            background: var(--surface);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 14px 34px rgba(8, 61, 30, 0.12);
+            border: 1px solid rgba(13, 92, 46, 0.12);
+            align-self: flex-start;
+        }
+
+        /* মিনিমাল টপ হেডার (কম্প্যাক্ট) */
+        .topbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            background: #ffffff;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .topbar-logo {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid var(--emerald-border);
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .topbar-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .brand-name {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--forest-deep);
+            line-height: 1.2;
+        }
+
+        /* বিজ্ঞপ্তি হেডলাইন (কম্প্যাক্ট) */
+        .headline-section {
+            background: linear-gradient(145deg, #083d1e 0%, #0d5c2e 60%, #177842 100%);
+            color: #ffffff;
+            padding: 12px 15px 11px;
+        }
+
+        .headline-kicker {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            color: #dcfce7;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 1px 9px;
+            border-radius: 999px;
+            margin-bottom: 5px;
+        }
+
+        .headline-section h1 {
+            font-size: 17.5px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 3px;
+        }
+
+        .headline-section p {
+            font-size: 12.8px;
+            line-height: 1.4;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .deadline-strip {
+            background: #f4f9f5;
+            color: var(--forest-deep);
+            border-bottom: 1px solid var(--emerald-border);
+            padding: 5px 12px;
+            font-size: 12.5px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .deadline-strip strong {
+            color: #b91c1c;
+        }
+
+        /* মূল বডি */
+        .body-content {
+            padding: 11px 12px 12px;
+        }
+
+        /* কম্প্যাক্ট পদের বিবরণ কার্ড */
+        .card {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            padding: 10px 13px;
+            margin-bottom: 11px;
+        }
+
+        .card-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--forest-deep);
+            margin-bottom: 6px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #edf3ef;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .title-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--emerald);
+            flex-shrink: 0;
+        }
+
+        .compact-list {
+            list-style: none;
+        }
+
+        .compact-list li {
+            font-size: 13.5px;
+            line-height: 1.45;
+            color: var(--text-main);
+            padding: 3px 0;
+            border-bottom: 1px dashed #eef3f0;
+        }
+
+        .compact-list li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .compact-list li strong {
+            color: var(--forest-deep);
+            font-weight: 700;
+        }
+
+        /* আবেদন ফর্ম (স্ক্রল ছাড়াই উপরে দৃশ্যমান) */
+        .apply-box {
+            background: linear-gradient(180deg, #eff8f2 0%, #f8fcf9 100%);
+            border: 1.5px solid var(--emerald-border);
+            border-radius: 14px;
+            padding: 12px 13px;
+            margin-bottom: 11px;
+            box-shadow: 0 6px 16px rgba(13, 92, 46, 0.08);
+        }
+
+        .apply-box h2 {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--forest-deep);
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .field {
+            margin-bottom: 8px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12.8px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 3px;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1.5px solid #c3d6ca;
+            border-radius: 9px;
+            background: #ffffff;
+            font-size: 14.5px;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .field input::placeholder {
+            color: #94a39b;
+        }
+
+        .field input:focus {
+            border-color: var(--forest);
+            box-shadow: 0 0 0 3px rgba(13, 92, 46, 0.14);
+        }
+
+        .apply-btn {
+            width: 100%;
+            border: none;
+            border-radius: 10px;
+            padding: 11px 14px;
+            background: linear-gradient(135deg, #0d5c2e 0%, #083d1e 100%);
+            color: #ffffff;
+            font-size: 15.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(8, 61, 30, 0.25);
+            transition: transform 0.15s ease, opacity 0.2s ease;
+            margin-top: 2px;
+        }
+
+        .apply-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .apply-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status-text {
+            display: none;
+            margin-top: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            text-align: center;
+            padding: 6px 8px;
+            border-radius: 8px;
+        }
+
+        .status-text.show {
+            display: block;
+            background: #ffffff;
+            color: var(--forest-deep);
+            border: 1px solid var(--emerald-border);
+        }
+
+        /* সুযোগ-সুবিধা ও শর্তাবলি লিস্ট */
+        .benefit-list {
+            list-style: none;
+        }
+
+        .benefit-list li {
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: var(--text-main);
+            padding: 6px 0 6px 22px;
+            position: relative;
+            border-bottom: 1px dashed #e5eee8;
+        }
+
+        .benefit-list li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .benefit-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 7px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #e3f3e9;
+            color: var(--forest);
+            font-size: 10.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* WhatsApp অফিসিয়াল গ্রুপ সেকশন */
+        .whatsapp-card {
+            background: #f3fbf6;
+            border: 1px solid #bce5cb;
+            border-radius: 13px;
+            padding: 13px;
+            text-align: center;
+        }
+
+        .whatsapp-card p {
+            font-size: 13.2px;
+            line-height: 1.5;
+            color: var(--text-main);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-dark));
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14.5px;
+            font-weight: 700;
+            box-shadow: 0 5px 12px rgba(21, 128, 61, 0.2);
+        }
+
+        /* বটম সেকশন: Agri Career কী? */
+        .about-section {
+            background: #f7faf8;
+            border-top: 1px solid var(--line);
+            padding: 16px 14px 18px;
+        }
+
+        .about-section h2 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--forest-deep);
+            margin-bottom: 6px;
+        }
+
+        .about-section p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .about-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .copyright {
+            background: var(--forest-deep);
+            color: rgba(255, 255, 255, 0.88);
+            text-align: center;
+            padding: 9px 12px;
+            font-size: 11.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-shell">
+        <!-- মিনিমাল টপ হেডার -->
+        <header class="topbar">
+            <div class="topbar-logo">
+                <img
+                    src="https://i.ibb.co.com/PZNfmKY6/a-clean-vector-logo-on-a-white-background-a-circu.png"
+                    alt="Agri Career Bangladesh Logo"
+                    onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-weight:700;color:#0d5c2e;font-size:12px;\'>AC</span>';"
+                >
+            </div>
+            <div class="brand-name">Agri Career Bangladesh</div>
+        </header>
+
+        <!-- আলাদা সেকশন হেডলাইন -->
+        <section class="headline-section">
+            <span class="headline-kicker">চাকরির বিজ্ঞপ্তি</span>
+            <h1>নিয়োগ বিজ্ঞপ্তি | বেটার লাইফ ফার্মিং বাংলাদেশ</h1>
+            <p>কৃষি খাতে ক্যারিয়ার গড়ার সুযোগ! এগ্রি-কনসালটেন্ট পদে জনবল নিয়োগ দেওয়া হচ্ছে।</p>
+        </section>
+
+        <div class="deadline-strip">
+            আবেদনের শেষ সময়ঃ <strong>২৬ ডিসেম্বর ২০২৬</strong>
+        </div>
+
+        <main class="body-content">
+            <!-- ১. পদের বিবরণ (কম্প্যাক্ট ইনলাইন ফরম্যাট) -->
+            <section class="card">
+                <div class="card-title">
+                    <span class="title-dot"></span>
+                    পদের বিবরণ
+                </div>
+                <ul class="compact-list">
+                    <li><strong>পদঃ</strong> এগ্রি কনসালটেন্ট</li>
+                    <li><strong>পদসংখ্যাঃ</strong> ৪০+</li>
+                    <li><strong>যোগ্যতাঃ</strong> কৃষি ডিপ্লোমা / গ্র্যাজুয়েট (অভিজ্ঞদের ক্ষেত্রে শিক্ষাগত যোগ্যতা শিথিলযোগ্য)</li>
+                    <li><strong>কর্মস্থলঃ</strong> নিজ নিজ উপজেলা বা বিভাগের মধ্যে (শূন্য পদ থাকা সাপেক্ষে)</li>
+                    <li><strong>নিয়োগের ধরনঃ</strong> এজেন্সির মাধ্যমে</li>
+                    <li><strong>আবেদন করতে পারবেনঃ</strong> নারী ও পুরুষ উভয়ই</li>
+                </ul>
+            </section>
+
+            <!-- ২. আবেদন ফর্ম -->
+            <section class="apply-box">
+                <h2>আবেদন করতে তথ্য দিন</h2>
+                <form id="agriForm">
+                    <div class="field">
+                        <label for="name">নাম</label>
+                        <input type="text" id="name" name="name" placeholder="আপনার পূর্ণ নাম লিখুন" required>
+                    </div>
+                    <div class="field">
+                        <label for="phone">ফোন নাম্বার</label>
+                        <input type="tel" id="phone" name="phone" placeholder="01XXXXXXXXX" pattern="01[3-9][0-9]{8}" title="সঠিক ১১ ডিজিটের মোবাইল নাম্বার দিন" required>
+                    </div>
+                    <button type="submit" class="apply-btn" id="applyBtn">আবেদন করুন</button>
+                    <div class="status-text" id="statusText"></div>
+                </form>
+            </section>
+
+            <!-- ৩. সুযোগ-সুবিধা ও শর্তাবলি -->
+            <section class="card">
+                <div class="card-title">
+                    <span class="title-dot"></span>
+                    সুযোগ-সুবিধা ও শর্তাবলি
+                </div>
+                <ul class="benefit-list">
+                    <li>মার্কেট কম্পেটিটিভ বেতন + এক্সপেন্স + ডিএ ও ইনস্যুরেন্স</li>
+                    <li>যোগদানের প্রথম দিন থেকেই নিজস্ব মোটরবাইক ও স্মার্টফোন বাধ্যতামূলক</li>
+                    <li>অনলাইন/অফলাইনে ভাইভা ও প্রয়োজনে লিখিত পরীক্ষা (পরীক্ষার জন্য কোনো টিএ/ডিএ দেওয়া হবে না)</li>
+                </ul>
+            </section>
+
+            <!-- ৪. WhatsApp অফিসিয়াল গ্রুপ সেকশন -->
+            <section class="whatsapp-card">
+                <p>নিয়মিত ডিপ্লোমা কৃষিবিদদের সরকারি/বেসরকারি চাকরির তথ্য জানতে যোগ দিন Agri Career এর Whatsapp অফিসিয়াল গ্রুপে।</p>
+                <a
+                    href="https://chat.whatsapp.com/FR4cosLEgee3eTD5QbRYf3?s=cl&p=a&iam=2"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="whatsapp-btn"
+                >
+                    Join Now
+                </a>
+            </section>
+        </main>
+
+        <!-- ৫. বটম সেকশন: Agri Career কী? -->
+        <section class="about-section">
+            <h2>Agri Career Bangladesh কী?</h2>
+            <p>
+                Agri Career Bangladesh হলো বাংলাদেশের ডিপ্লোমা কৃষিবিদদের জন্য নিবেদিত একটি ক্যারিয়ার ও জব-সাপোর্ট প্ল্যাটফর্ম। এর মূল লক্ষ্য হলো কৃষি শিক্ষায় শিক্ষিত তরুণদের সরকারি ও বেসরকারি খাতের সঠিক চাকরির সুযোগের সাথে যুক্ত করা।
+            </p>
+            <p>
+                এখানে নিয়মিত নিয়োগ বিজ্ঞপ্তি, আবেদন প্রক্রিয়ার দিকনির্দেশনা, ভাইভা ও প্রস্তুতিমূলক তথ্য এবং নির্ভরযোগ্য প্রতিষ্ঠানের ক্যারিয়ার আপডেট সহজভাবে উপস্থাপন করা হয়—যাতে প্রার্থীরা সময়মতো সঠিক সিদ্ধান্ত নিতে পারেন।
+            </p>
+        </section>
+
+        <footer class="copyright">
+            © ২০২৬ Agri Career Bangladesh
+        </footer>
+    </div>
+
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzmU0bNJoJNUv_Q6VIHMoqGbohsNoaYdo0HqQPBzABkdiSPc4l6nJa2aqk--_tIqCQ6/exec';
+        const applicationURL = 'https://forms.gle/Qh4cfgMAmtmXPPK68';
+
+        const form = document.getElementById('agriForm');
+        const applyBtn = document.getElementById('applyBtn');
+        const statusText = document.getElementById('statusText');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            applyBtn.disabled = true;
+            applyBtn.textContent = 'অপেক্ষা করুন...';
+            statusText.className = 'status-text show';
+            statusText.textContent = 'আবেদন ফর্মে নিয়ে যাওয়া হচ্ছে...';
+
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: new FormData(form)
+            })
+            .then(function () {
+                window.location.href = applicationURL;
+            })
+            .catch(function () {
+                window.location.href = applicationURL;
+            });
+        });
+    </script>
+
+</body>
+</html>
