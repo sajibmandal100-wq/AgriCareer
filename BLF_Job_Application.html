@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153e2b">
+  <meta name="description" content="Agri Career Bangladesh — এগ্রি-কনসালটেন্ট পদে আবেদন করুন।">
+  <title>এগ্রি-কনসালটেন্ট নিয়োগ | Agri Career Bangladesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-950:#102f21; --green-900:#153e2b; --green-800:#1c5638;
+      --green-700:#28764a; --green-100:#e8f2eb; --green-50:#f5f8f5;
+      --lime:#d7e9a5; --ink:#17251d; --muted:#66736a;
+      --line:#e3e9e4; --white:#fff; --amber:#f3c96b;
+      --shadow:0 18px 55px rgba(16,47,33,.09);
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family:'Hind Siliguri',sans-serif; color:var(--ink);
+      background:#f1f4f0; line-height:1.6; padding:30px 18px;
+    }
+    a { color:inherit; }
+    .page { max-width:1050px; margin:auto; background:var(--white); border-radius:24px; overflow:hidden; box-shadow:var(--shadow); }
+    .site-header {
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      padding:9px 26px; border-bottom:1px solid var(--line); background:#fff;
+    }
+    .brand { display:flex; align-items:center; gap:12px; min-width:0; }
+    .brand-mark {
+      width:36px; height:36px; border-radius:10px; background:var(--green-50);
+      border:1px solid var(--line); display:grid; place-items:center; overflow:hidden; flex:none;
+    }
+    .brand-mark img { width:100%; height:100%; object-fit:contain; }
+    .brand-name { font-size:17px; line-height:1.1; font-weight:700; color:var(--green-950); }
+    .brand-caption { font-size:10.5px; color:var(--muted); margin-top:3px; }
+    .header-tag { color:var(--green-800); background:var(--green-100); border-radius:30px; padding:5px 11px; font-size:12px; font-weight:600; white-space:nowrap; }
+    .hero {
+      position:relative; overflow:hidden; padding:30px 42px 28px;
+      color:#fff; background:var(--green-900);
+      display:grid; grid-template-columns:minmax(0,1fr) 230px; gap:28px; align-items:center;
+    }
+    .hero:before,.hero:after { content:""; position:absolute; border:1px solid rgba(215,233,165,.16); border-radius:50%; pointer-events:none; }
+    .hero:before { width:390px; height:390px; right:-120px; top:-190px; }
+    .hero:after { width:270px; height:270px; right:-60px; top:-130px; }
+    .hero-copy,.hero-art { position:relative; z-index:1; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; color:var(--lime); font-size:13px; font-weight:600; letter-spacing:.2px; margin-bottom:15px; }
+    .eyebrow:before { content:""; width:22px; height:2px; background:var(--lime); }
+    h1 { font-size:clamp(28px,4.2vw,43px); line-height:1.25; font-weight:700; max-width:680px; margin-bottom:12px; }
+    .hero-copy p { color:rgba(255,255,255,.82); font-size:17px; max-width:620px; }
+    .hero-art { width:145px; height:145px; margin:auto; border:1px solid rgba(215,233,165,.26); border-radius:50%; display:grid; place-items:center; background:rgba(255,255,255,.045); }
+    .hero-art-inner { width:108px; height:108px; border-radius:50%; background:var(--lime); color:var(--green-950); display:grid; place-items:center; font-size:54px; }
+    .deadline {
+      display:flex; justify-content:space-between; align-items:center; gap:14px;
+      padding:15px 54px; background:#f8f7f0; border-bottom:1px solid #eee9d8;
+    }
+    .deadline-label { color:#7a6534; font-size:13px; font-weight:600; }
+    .deadline-date { color:#493a1c; font-size:17px; font-weight:700; }
+    .content { padding:26px 54px 32px; }
+    .section-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:12px; }
+    .section-kicker { color:var(--green-700); font-size:12px; font-weight:700; letter-spacing:.8px; }
+    h2 { color:var(--green-950); font-size:24px; line-height:1.3; }
+    .section-note { color:var(--muted); font-size:13px; }
+    .details-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:24px; }
+    .detail {
+      min-height:76px; padding:11px 14px; border:1px solid var(--line);
+      border-radius:11px; background:#fff;
+    }
+    .detail-label { display:block; color:var(--green-700); font-size:12px; font-weight:600; margin-bottom:2px; }
+    .detail-value { display:block; font-size:14.5px; line-height:1.35; font-weight:600; color:#25352b; }
+    .detail.wide { grid-column:1/-1; min-height:auto; padding-top:9px; padding-bottom:9px; }
+    .apply-panel {
+      display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,.85fr);
+      gap:28px; align-items:center; padding:28px; border-radius:20px;
+      background:var(--green-950); color:#fff; margin-bottom:34px;
+    }
+    .apply-intro .section-kicker { color:var(--lime); }
+    .apply-intro h2 { color:#fff; font-size:27px; margin:7px 0 9px; }
+    .apply-intro p { color:rgba(255,255,255,.76); font-size:14px; max-width:380px; }
+    .apply-form { background:#fff; border-radius:15px; padding:21px; color:var(--ink); }
+    .form-title { color:var(--green-950); font-size:17px; font-weight:700; margin-bottom:15px; }
+    .field { margin-bottom:13px; }
+    label { display:block; font-size:13px; font-weight:600; color:#35483b; margin-bottom:6px; }
+    input {
+      display:block; width:100%; min-height:48px; padding:11px 13px;
+      border:1px solid #d9e2da; border-radius:9px; background:#fbfcfb;
+      color:var(--ink); font:inherit; font-size:15px; outline:none; transition:.18s;
+    }
+    input:focus { border-color:var(--green-700); box-shadow:0 0 0 3px rgba(40,118,74,.12); background:#fff; }
+    input::placeholder { color:#9aa69d; }
+    .submit {
+      display:flex; align-items:center; justify-content:center; gap:9px; width:100%;
+      min-height:49px; border:0; border-radius:9px; background:var(--green-700);
+      color:#fff; font:inherit; font-size:16px; font-weight:700; cursor:pointer; margin-top:5px;
+      transition:background .18s, transform .18s;
+    }
+    .submit:hover { background:var(--green-800); transform:translateY(-1px); }
+    .submit:disabled { opacity:.65; cursor:wait; transform:none; }
+    .conditions { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; }
+    .condition-box { padding:23px; border:1px solid var(--line); border-radius:16px; }
+    .condition-box h3 { color:var(--green-950); font-size:18px; margin-bottom:13px; }
+    .condition-list { list-style:none; }
+    .condition-list li { position:relative; padding:0 0 12px 25px; font-size:14px; color:#3f4d43; }
+    .condition-list li:last-child { padding-bottom:0; }
+    .condition-list li:before { content:"✓"; position:absolute; left:0; top:1px; width:17px; height:17px; border-radius:50%; display:grid; place-items:center; color:var(--green-800); background:var(--green-100); font-size:11px; font-weight:700; }
+    .community { background:#f2f7f1; border-color:#dce9d8; }
+    .community p { color:#536257; font-size:14px; margin-bottom:16px; }
+    .wa-link { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:9px 18px; border-radius:9px; background:#237b49; color:#fff; text-decoration:none; font-weight:700; font-size:14px; }
+    .about { padding:27px 54px 30px; border-top:1px solid var(--line); background:#f8faf8; }
+    .about h2 { font-size:19px; margin-bottom:9px; }
+    .about p { color:#647168; font-size:13.5px; margin-top:7px; max-width:900px; }
+    footer { padding:15px 24px; background:var(--green-950); color:rgba(255,255,255,.78); text-align:center; font-size:12px; }
+    @media(max-width:700px) {
+      body { padding:0; background:#fff; }
+      .page { border-radius:0; box-shadow:none; }
+      .site-header { padding:7px 14px; gap:8px; }
+      .brand-mark { width:32px; height:32px; border-radius:9px; }
+      .brand-name { font-size:14px; }
+      .brand-caption { font-size:9.5px; margin-top:1px; }
+      .header-tag { padding:4px 8px; font-size:10px; }
+      .hero { display:block; padding:24px 20px 22px; }
+      h1 { font-size:29px; }
+      .hero-copy p { font-size:15px; }
+      .hero-art { display:none; }
+      .deadline { padding:13px 22px; }
+      .deadline-date { font-size:15px; }
+      .content { padding:20px 16px 24px; }
+      .section-heading { display:block; margin-bottom:10px; }
+      .section-note { margin-top:4px; }
+      h2 { font-size:21px; }
+      .details-grid { gap:7px; margin-bottom:20px; }
+      .detail { min-height:68px; padding:10px 11px; border-radius:10px; }
+      .detail-value { font-size:13.5px; }
+      .detail-label { font-size:11.5px; }
+      .apply-panel { display:block; padding:21px 16px 16px; border-radius:16px; margin-bottom:25px; }
+      .apply-intro { margin-bottom:17px; }
+      .apply-intro h2 { font-size:23px; }
+      .apply-form { padding:17px 14px; }
+      .conditions { grid-template-columns:1fr; gap:13px; }
+      .condition-box { padding:18px; }
+      .about { padding:24px 19px; }
+    }
+    @media(max-width:360px) {
+      .header-tag { display:none; }
+      .details-grid { grid-template-columns:1fr; }
+      .detail.wide { grid-column:auto; }
+      .deadline { align-items:flex-start; flex-direction:column; gap:1px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-mark">
+        <img src="https://i.ibb.co.com/PZNfmKY6/a-clean-vector-logo-on-a-white-background-a-circu.png"
+             alt="Agri Career Bangladesh" onerror="this.style.display='none';this.parentElement.textContent='AC';">
+      </div>
+      <div>
+        <div class="brand-name">Agri Career Bangladesh</div>
+        <div class="brand-caption">ডিপ্লোমা কৃষিবিদদের ক্যারিয়ার প্ল্যাটফর্ম</div>
+      </div>
+    </div>
+    <div class="header-tag">চাকরির বিজ্ঞপ্তি</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">ক্যারিয়ারের নতুন সম্ভাবনা</div>
+      <h1>বেটার লাইফ ফার্মিং বাংলাদেশে নিয়োগ</h1>
+      <p>কৃষি খাতে ক্যারিয়ার গড়ার সুযোগ। এগ্রি-কনসালটেন্ট পদে আগ্রহী প্রার্থীদের আবেদন আহ্বান করা হচ্ছে।</p>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="hero-art-inner">🌱</div></div>
+  </section>
+
+  <div class="deadline">
+    <span class="deadline-label">আবেদনের শেষ সময়</span>
+    <span class="deadline-date">২৬ ডিসেম্বর ২০২৬</span>
+  </div>
+
+  <main class="content">
+    <div class="section-heading">
+      <div><div class="section-kicker">JOB OVERVIEW</div><h2>পদের বিবরণ</h2></div>
+      <div class="section-note">আবেদনের আগে তথ্যগুলো দেখে নিন</div>
+    </div>
+
+    <section class="details-grid" aria-label="পদের বিবরণ">
+      <div class="detail">
+        <span class="detail-label">পদ</span>
+        <span class="detail-value">এগ্রি-কনসালটেন্ট</span>
+      </div>
+      <div class="detail">
+        <span class="detail-label">পদসংখ্যা</span>
+        <span class="detail-value">৪০+</span>
+      </div>
+      <div class="detail">
+        <span class="detail-label">নিয়োগের ধরন</span>
+        <span class="detail-value">এজেন্সির মাধ্যমে</span>
+      </div>
+      <div class="detail wide">
+        <span class="detail-label">যোগ্যতা</span>
+        <span class="detail-value">কৃষি ডিপ্লোমা / গ্র্যাজুয়েট (অভিজ্ঞদের ক্ষেত্রে শিক্ষাগত যোগ্যতা শিথিলযোগ্য)</span>
+      </div>
+      <div class="detail wide">
+        <span class="detail-label">কর্মস্থল</span>
+        <span class="detail-value">নিজ নিজ উপজেলা বা বিভাগের মধ্যে (শূন্য পদ থাকা সাপেক্ষে)</span>
+      </div>
+      <div class="detail">
+        <span class="detail-label">আবেদন করতে পারবেন</span>
+        <span class="detail-value">নারী ও পুরুষ উভয়ই</span>
+      </div>
+    </section>
+
+    <section class="apply-panel" id="apply">
+      <div class="apply-intro">
+        <div class="section-kicker">APPLICATION</div>
+        <h2>আবেদন শুরু করুন</h2>
+        <p>আবেদন করতে নিচের ফর্মে আপনার নাম ও মোবাইল নম্বর দিন।</p>
+      </div>
+      <form class="apply-form" id="agriForm">
+        <div class="form-title">আবেদন করতে তথ্য দিন</div>
+        <div class="field">
+          <label for="name">আপনার নাম</label>
+          <input type="text" id="name" name="name" placeholder="সম্পূর্ণ নাম লিখুন" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="phone">মোবাইল নম্বর</label>
+          <input type="tel" id="phone" name="phone" placeholder="01XXXXXXXXX" inputmode="numeric" autocomplete="tel" maxlength="11" pattern="01[3-9][0-9]{8}" title="সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন" required>
+        </div>
+        <button type="submit" class="submit" id="applyBtn">আবেদন করুন <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <section class="conditions">
+      <div class="condition-box">
+        <h3>সুযোগ-সুবিধা ও শর্তাবলি</h3>
+        <ul class="condition-list">
+          <li>মার্কেট কম্পেটিটিভ বেতন + এক্সপেন্স + ডিএ ও ইনস্যুরেন্স</li>
+          <li>যোগদানের প্রথম দিন থেকেই নিজস্ব মোটরবাইক ও স্মার্টফোন বাধ্যতামূলক</li>
+          <li>অনলাইন/অফলাইনে ভাইভা ও প্রয়োজনে লিখিত পরীক্ষা (পরীক্ষার জন্য কোনো টিএ/ডিএ দেওয়া হবে না)</li>
+        </ul>
+      </div>
+      <div class="condition-box community">
+        <h3>চাকরির আপডেট পেতে যুক্ত থাকুন</h3>
+        <p>ডিপ্লোমা কৃষিবিদদের সরকারি ও বেসরকারি চাকরির নিয়মিত তথ্য পেতে Agri Career-এর WhatsApp অফিসিয়াল গ্রুপে যোগ দিন।</p>
+        <a href="https://chat.whatsapp.com/FR4cosLEgee3eTD5QbRYf3?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="wa-link">WhatsApp গ্রুপে যোগ দিন ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <section class="about">
+    <h2>Agri Career Bangladesh কী?</h2>
+    <p>Agri Career Bangladesh হলো বাংলাদেশের ডিপ্লোমা কৃষিবিদদের জন্য নিবেদিত একটি ক্যারিয়ার ও জব-সাপোর্ট প্ল্যাটফর্ম। এর মূল লক্ষ্য হলো কৃষি শিক্ষায় শিক্ষিত তরুণদের সরকারি ও বেসরকারি খাতের সঠিক চাকরির সুযোগের সাথে যুক্ত করা।</p>
+    <p>এখানে নিয়মিত নিয়োগ বিজ্ঞপ্তি, আবেদন প্রক্রিয়ার দিকনির্দেশনা, ভাইভা ও প্রস্তুতিমূলক তথ্য এবং নির্ভরযোগ্য প্রতিষ্ঠানের ক্যারিয়ার আপডেট সহজভাবে উপস্থাপন করা হয়—যাতে প্রার্থীরা সময়মতো সঠিক সিদ্ধান্ত নিতে পারেন।</p>
+  </section>
+  <footer>© ২০২৬ Agri Career Bangladesh</footer>
+</div>
+
+<script>
+  // Google Sheets integration: endpoint, field names and POST format retained.
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbzmU0bNJoJNUv_Q6VIHMoqGbohsNoaYdo0HqQPBzABkdiSPc4l6nJa2aqk--_tIqCQ6/exec';
+  const applicationURL = 'https://forms.gle/Qh4cfgMAmtmXPPK68';
+
+  const form = document.getElementById('agriForm');
+  const applyBtn = document.getElementById('applyBtn');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+
+    applyBtn.disabled = true;
+    applyBtn.textContent = 'অপেক্ষা করুন...';
+
+    fetch(scriptURL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: new FormData(form)
+    })
+    .then(function () {
+      window.location.href = applicationURL;
+    })
+    .catch(function () {
+      applyBtn.disabled = false;
+      applyBtn.textContent = 'আবার চেষ্টা করুন';
+    });
+  });
+</script>
+</body>
+</html>
